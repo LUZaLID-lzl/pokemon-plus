@@ -1,0 +1,380 @@
+{
+  "version": "0.34.21",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 46.0,
+  "frames": 1104,
+  "rendered3DFrames": 1152,
+  "snowflakesPerShot": 900,
+  "videoSha256": "e2826214ab1dae58a0555bda07fecda59857faea0ecbc68a3931d5d647b90b99",
+  "chapters": [
+    {
+      "name": "intro",
+      "startSeconds": 0.0,
+      "title": "雪落时，一起出发。",
+      "features": "冬日里的随身伙伴"
+    },
+    {
+      "name": "shop",
+      "startSeconds": 2.75,
+      "title": "出发之前，备好小惊喜。",
+      "features": "商店购买 · 趣味抽奖"
+    },
+    {
+      "name": "care",
+      "startSeconds": 8.5,
+      "title": "一颗树果，暖一点冬天。",
+      "features": "使用物品 · 伙伴回应"
+    },
+    {
+      "name": "egg",
+      "startSeconds": 14.25,
+      "title": "放下一枚蛋，种下新期待。",
+      "features": "放置宠物蛋 · 摇动启动"
+    },
+    {
+      "name": "scenes",
+      "startSeconds": 20.0,
+      "title": "换片风景，走进雪落小镇。",
+      "features": "实际切换至雪落小镇"
+    },
+    {
+      "name": "training",
+      "startSeconds": 25.75,
+      "title": "踏过霜雪，与伙伴并肩。",
+      "features": "霜雪山径 · 三宠历练"
+    },
+    {
+      "name": "fishing",
+      "startSeconds": 31.5,
+      "title": "在湖畔，等一次惊喜。",
+      "features": "抛竿 · 咬钩 · 收获"
+    },
+    {
+      "name": "gym",
+      "startSeconds": 37.25,
+      "title": "下一场挑战，一起上场。",
+      "features": "华蓝道馆 · 编队对战"
+    },
+    {
+      "name": "outro",
+      "startSeconds": 43.0,
+      "title": "小小的圆屏，长长的陪伴。",
+      "features": "把伙伴，带进每一天。"
+    }
+  ],
+  "screenSource": "Current shared LVGL; isolated offline snow fixture, real pointer events. Snow town 5, snow training 4. Fishing and gym retain their actual game environments.",
+  "snow": "Actual game snow effects on home; 900 animated 3D flakes per shot outside the device.",
+  "physicalDeviceVideo": false,
+  "firmwareChanged": false,
+  "deviceSaveAccessed": false,
+  "appearanceReference": "assets/reference/courtyard-watch-20261022.png",
+  "music": "Original locally synthesized winter bells, piano, pad and soft wind; no external samples",
+  "audioPeak": 0.2869975755395088,
+  "audioRms": 0.06499999999999996,
+  "productionSourceSha256": {
+    "core/game.c": "a8dabf54f78be4ff4536c9cc1f5714b033bca0f106372fcd07b7abbd8f1ee1cc",
+    "core/training.c": "4f1fa7491aa10f8bfd5fd012939b92112652d3133a808e28c567a512f5a9d52a",
+    "core/training_job.c": "f98ca5ab426fe92714cbf715b5874ea419eb11d9830ad2e142bb73979f93e8e1",
+    "main/game_ui.c": "f5b38bc7f8957f9b62a0b89e25c4ff17874414017cdcdfe095dfa0ec6340d5be",
+    "preview/preview.c": "3f277814a4a7845cf7b0bd366f898b97ad230b6efe3b1084d00467ee1e4d2b45"
+  },
+  "ffprobe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 565248,
+        "duration": "46.000000",
+        "bit_rate": "3625720",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "1104",
+        "extradata_size": 47,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc62.11.100 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2208000,
+        "duration": "46.000000",
+        "bit_rate": "192032",
+        "nb_frames": "2158",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/Users/lzl/Documents/code/mine/es32-workbench/pokemon-plus/docs/videos/snow-v03421/pokemon-plus-snow-1080x1920.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "46.000000",
+      "size": "21985896",
+      "bit_rate": "3823634",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf62.3.100"
+      }
+    }
+  },
+  "qa": {
+    "fullDecode": "passed",
+    "sha256": "passed",
+    "sampleCount": 18,
+    "samples": [
+      {
+        "chapter": "intro",
+        "seconds": 0.7,
+        "file": "build/snow-v03421/decoded/00-0.png"
+      },
+      {
+        "chapter": "intro",
+        "seconds": 2.05,
+        "file": "build/snow-v03421/decoded/00-1.png"
+      },
+      {
+        "chapter": "shop",
+        "seconds": 3.45,
+        "file": "build/snow-v03421/decoded/01-0.png"
+      },
+      {
+        "chapter": "shop",
+        "seconds": 7.8,
+        "file": "build/snow-v03421/decoded/01-1.png"
+      },
+      {
+        "chapter": "care",
+        "seconds": 9.2,
+        "file": "build/snow-v03421/decoded/02-0.png"
+      },
+      {
+        "chapter": "care",
+        "seconds": 13.55,
+        "file": "build/snow-v03421/decoded/02-1.png"
+      },
+      {
+        "chapter": "egg",
+        "seconds": 14.95,
+        "file": "build/snow-v03421/decoded/03-0.png"
+      },
+      {
+        "chapter": "egg",
+        "seconds": 19.3,
+        "file": "build/snow-v03421/decoded/03-1.png"
+      },
+      {
+        "chapter": "scenes",
+        "seconds": 20.7,
+        "file": "build/snow-v03421/decoded/04-0.png"
+      },
+      {
+        "chapter": "scenes",
+        "seconds": 25.05,
+        "file": "build/snow-v03421/decoded/04-1.png"
+      },
+      {
+        "chapter": "training",
+        "seconds": 26.45,
+        "file": "build/snow-v03421/decoded/05-0.png"
+      },
+      {
+        "chapter": "training",
+        "seconds": 30.8,
+        "file": "build/snow-v03421/decoded/05-1.png"
+      },
+      {
+        "chapter": "fishing",
+        "seconds": 32.2,
+        "file": "build/snow-v03421/decoded/06-0.png"
+      },
+      {
+        "chapter": "fishing",
+        "seconds": 36.55,
+        "file": "build/snow-v03421/decoded/06-1.png"
+      },
+      {
+        "chapter": "gym",
+        "seconds": 37.95,
+        "file": "build/snow-v03421/decoded/07-0.png"
+      },
+      {
+        "chapter": "gym",
+        "seconds": 42.3,
+        "file": "build/snow-v03421/decoded/07-1.png"
+      },
+      {
+        "chapter": "outro",
+        "seconds": 43.7,
+        "file": "build/snow-v03421/decoded/08-0.png"
+      },
+      {
+        "chapter": "outro",
+        "seconds": 45.3,
+        "file": "build/snow-v03421/decoded/08-1.png"
+      }
+    ],
+    "chapterDynamics": [
+      {
+        "chapter": "intro",
+        "sampleMeanAbsolutePixelDifference": 14.13378777649177
+      },
+      {
+        "chapter": "shop",
+        "sampleMeanAbsolutePixelDifference": 14.052090084876543
+      },
+      {
+        "chapter": "care",
+        "sampleMeanAbsolutePixelDifference": 20.611624710648147
+      },
+      {
+        "chapter": "egg",
+        "sampleMeanAbsolutePixelDifference": 18.34408564814815
+      },
+      {
+        "chapter": "scenes",
+        "sampleMeanAbsolutePixelDifference": 23.70584185313786
+      },
+      {
+        "chapter": "training",
+        "sampleMeanAbsolutePixelDifference": 17.041511863425924
+      },
+      {
+        "chapter": "fishing",
+        "sampleMeanAbsolutePixelDifference": 16.764857735339508
+      },
+      {
+        "chapter": "gym",
+        "sampleMeanAbsolutePixelDifference": 21.48102125128601
+      },
+      {
+        "chapter": "outro",
+        "sampleMeanAbsolutePixelDifference": 19.10773582175926
+      }
+    ],
+    "encodedAudioPeak": 0.2868058681488037,
+    "encodedAudioRms": 0.0649387463927269,
+    "productionSourcesUnchanged": true,
+    "productionSourceBeforeSha256": {
+      "core/game.c": "a8dabf54f78be4ff4536c9cc1f5714b033bca0f106372fcd07b7abbd8f1ee1cc",
+      "core/training.c": "4f1fa7491aa10f8bfd5fd012939b92112652d3133a808e28c567a512f5a9d52a",
+      "core/training_job.c": "f98ca5ab426fe92714cbf715b5874ea419eb11d9830ad2e142bb73979f93e8e1",
+      "main/game_ui.c": "f5b38bc7f8957f9b62a0b89e25c4ff17874414017cdcdfe095dfa0ec6340d5be",
+      "preview/preview.c": "3f277814a4a7845cf7b0bd366f898b97ad230b6efe3b1084d00467ee1e4d2b45",
+      "CMakeLists.txt": "475bbcf11cc0116bc83a70f1cf897eb1ffd3107bdf374991ac6667d20e989039",
+      "web/version.json": "b3262247649217ffca1da9dc7e6430b9ea94ce1f71e8400ca8ffdd81f150178a"
+    },
+    "visualReview": "passed",
+    "bytes": 21985896,
+    "visualReviewNotes": "Reviewed all 18 encoded samples: round device and actual UI remain visible, captions fit, layered snowfall stays clear of the screen, all nine chapters show correct content.",
+    "browserPlayback": {
+      "status": "passed",
+      "browser": "Tabbit",
+      "durationSeconds": 46,
+      "videoWidth": 1080,
+      "videoHeight": 1920,
+      "playbackAdvanced": true,
+      "chapterSeekSeconds": 25.76812,
+      "readyState": 4,
+      "videoError": null,
+      "pageErrors": []
+    }
+  }
+}

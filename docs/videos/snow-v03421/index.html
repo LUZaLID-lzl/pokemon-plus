@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pokémon Plus · 雪落时，一起出发</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f4;color:#16334a;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1100px;margin:auto;padding:42px 24px;display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:48px;align-items:center}video{width:100%;max-height:84vh;display:block;background:#102b40;border-radius:22px;box-shadow:0 24px 70px #193b5126}small{font-size:12px;letter-spacing:2px;color:#627f95}h1{font-weight:500;font-size:38px;line-height:1.5;margin:18px 0}p{color:#567086;line-height:1.9}nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:25px 0}button,a{font:inherit}button{border:1px solid #cbd9e3;background:#f7fafc;border-radius:10px;text-align:left;padding:12px;color:#244960;cursor:pointer}button:hover{background:white;border-color:#7e9fb8}button:focus-visible,a:focus-visible{outline:3px solid #a8c8e0;outline-offset:3px}a{display:inline-block;padding:12px 18px;border-radius:10px;background:#21485f;color:white;text-decoration:none}.fine{font-size:12px;color:#7c8e9e;margin-top:28px}@media(max-width:720px){main{grid-template-columns:1fr;padding:22px 18px;gap:28px}video{max-height:78vh}h1{font-size:30px}}
+</style>
+<main>
+<video id="film" controls playsinline preload="metadata" poster="poster.jpg"><source src="pokemon-plus-snow-1080x1920.mp4" type="video/mp4">请下载视频观看。</video>
+<section><small>POKÉMON PLUS / WINTER FILM</small><h1>雪落时，<br>一起出发。</h1><p>在雪落小镇照料伙伴，踏上霜雪山径。<br>一枚圆屏，装下一整个冬天。</p><p>46 秒 · 1080 × 1920 · 24 fps · 原创配乐</p>
+<nav aria-label="视频章节">
+<button data-time="0">00:00 雪景亮相</button><button data-time="2.75">00:03 商店补给</button>
+<button data-time="8.5">00:09 使用物品</button><button data-time="14.25">00:14 放置宠物蛋</button>
+<button data-time="20">00:20 切换场景</button><button data-time="25.75">00:26 霜雪历练</button>
+<button data-time="31.5">00:32 湖畔钓鱼</button><button data-time="37.25">00:37 道馆挑战</button>
+<button data-time="43">00:43 冬日陪伴</button></nav>
+<a href="pokemon-plus-snow-1080x1920.mp4" download>下载 MP4</a>
+<p class="fine">设备与环境为三维渲染，屏幕承载实际游戏运行画面。<br>独立演示数据；钓鱼与道馆保留游戏原有场景。</p></section></main>
+<script>const film=document.querySelector('#film');document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',async()=>{film.currentTime=Number(button.dataset.time);try{await film.play()}catch{film.focus()}}));</script>
+</html>
