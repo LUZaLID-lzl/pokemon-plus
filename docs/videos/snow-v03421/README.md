@@ -30,6 +30,8 @@
 
 - `pokemon-plus-snow-1080x1920.mp4`：成片。
 - `poster.jpg`：封面；`storyboard.jpg`：九镜分镜总览。
+- `cover-winter-3x4.{png,jpg}`：1440×1920独立主封面；`cover-winter-9x16.{png,jpg}`：1080×1920视频封面。标题“把伙伴，带进冬天。”；使用64采样重新渲染的近景、实际雪落小镇画面及独立排版，播放器采用9:16版。
+- `cover-verification.json`：独立封面的规格与校验记录。
 - `encoded-contact.jpg`：实际编码视频解码抽帧，供验收。
 - `verification.json`：规格、章节、摘要、源文件摘要与QA结果。
 - `index.html`：支持章节跳转的本地播放器。
@@ -42,3 +44,4 @@
 4. `python3 tools/render_snow_film.py --blender /absolute/path/to/Blender` 渲染全部镜头；中断后使用 `--resume`。帧输出在 `build/snow-v03421/render-*`。
 5. `python3 tools/finish_snow_showcase.py` 生成字幕、原创配乐和成片；仅调整文案／音乐可复用全部三维帧。
 6. `python3 tools/check_snow_showcase.py` 完整解码、抽帧、音频与源文件保持检查，再目视抽帧总览。
+7. 独立封面：在上述capture／care镜头渲染完成后，用Blender后台运行`tools/render_snow_cover.py`，再运行`python3 tools/compose_snow_cover.py`导出两种比例的PNG／JPG。

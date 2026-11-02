@@ -1,0 +1,25 @@
+{
+  "title": "把伙伴，带进冬天。",
+  "screenSource": "ui-home/070.png; actual shared LVGL snow town",
+  "covers": [
+    {
+      "aspect": "3x4",
+      "width": 1440,
+      "height": 1920,
+      "pngSha256": "e3355e975da608225d9b52bd36d4e78e152aa8053bd59bfb1f42b8f759fff5b2",
+      "sourcePlate": "build/snow-v03421/cover-plate-3x4.png"
+    },
+    {
+      "aspect": "9x16",
+      "width": 1080,
+      "height": 1920,
+      "pngSha256": "bdf22c03d33616e9cbe0120d97b359a624d12c70d82f9e3ffa566129f9882085",
+      "sourcePlate": "build/snow-v03421/cover-plate-9x16.png"
+    }
+  ],
+  "visualReview": "passed",
+  "visualReviewNotes": "Both full covers and reduced thumbnail comparison inspected: title readable, full device inside frame, real game snow town and all three pets visible, no captions over the screen.",
+  "renderSamples": 64,
+  "sourceUiSha256": "24819dbac41fc7bf006fae7f91f67db556e6d57ef6a3de6c58f8c1b7e62cf6e3",
+  "decodingAndDimensions": "passed"
+}
