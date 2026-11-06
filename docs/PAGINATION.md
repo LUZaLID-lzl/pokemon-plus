@@ -10,4 +10,4 @@ C共用`core/pagination.h`判断方向与限制页码。原生不创建不存在
 
 执行`sh tools/preview.sh --pagination-smoke`可检查实际LVGL指针：所有页数的往返、首尾隐藏点击区、单页、背包库存缩页、圆屏安全与游戏状态不变。配套运行--menu-smoke、--warehouse-smoke、--item-smoke、--fishing-smoke、--training-smoke。Web用Tabbit核验桌面／390px和减少动态下的实际按钮及翻页。
 
-当前正式固件包仍为0.34.21。本次临时ESP-IDF／编译器目录中的文件已缺失，未生成新的设备固件，未刷设备；源码与原生／网页验证不等于硬件验收。
+已于2026-11-06恢复构建环境并生成v0.34.22应用与同版PPASSET3完整固件包，分区、NVS布局、16083图逐项回读、SHA256及ZIP校验通过。未刷设备；原生／网页与构建检查不等于硬件验收。

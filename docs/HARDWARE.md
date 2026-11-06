@@ -54,6 +54,8 @@ ESP-IDF 的 QIO 选项会使烧录工具参数显示 DIO（bootloader header 的
 
 2026-10-27：`/tmp` 清理导致SDK脚本、部分组件源文件及编译器标准库缺失。已用Espressif官方v5.5.3源码包恢复SDK，并按该标签Git tree中的精确提交恢复本次所需子模块；Xtensa esp-14.2.0_20251107使用官方镜像，SHA256与tools.json的macos-arm64条目一致。继续使用显式工具路径和IDF_SKIP_CHECK_SUBMODULES=1，不修改设备参数或跳过实际固件链接；完整固件构建已通过。早期构建的-dirty说明仅适用于当时SDK，当前版本字符串以生成的ELF／应用描述为准。恢复记录在build/egg-dots-idf-submodules.log及egg-dots-firmware.log；临时目录不是持久工具安装位置，重复构建前应确认依赖完整。
 
+2026-11-06：已迁至持久目录`~/.local/share/pokemon-plus/`，SDK为`esp-idf-v5.5.3`、工具与Python为`idf-tools`。官方工具归档SHA256与tools.json一致。Git子模块传输失败后按v5.5.3精确提交从官方源码归档恢复13项构建依赖，仍显式提供路径及IDF_SKIP_CHECK_SUBMODULES=1；未启用蓝牙／Thread，未修改硬件参数。v0.34.22已完成实际编译／链接和包校验，应用描述为`v5.5.3-dirty`。环境入口、恢复提交及验证见`build/firmware-v03422-release/`，不依赖旧/tmp目录。
+
 ## v0.6.0计步接入
 
 保留官方8g、500Hz、m/s²配置，使用现有50ms轮询。core/pedometer.c采用加速度模长、800ms基线/60ms平滑、1.05/-0.4m/s²门限、280–1500ms节奏与连续3步确认。以上为软件参数，未改GPIO、寄存器或采样配置，合成信号通过不等于佩戴实测精度；关机不计步，关闭背光仍运行采样。
