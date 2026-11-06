@@ -48,7 +48,7 @@ static void action(lv_event_t *e){
   if(cmd==3){view.page=0;show(1);return;}
   if(cmd==4){view.page=0;show(2);return;}
   if(cmd==5){pp_fishing_partner_clear(view.game);show(0);return;}
-  if(cmd==6||cmd==7){unsigned total=view.mode==1?pp_warehouse_count(view.game):PP_FISH_COUNT,pages=(total+5)/6;if(pages)view.page=(view.page+(cmd==7?1:pages-1))%pages;show(view.mode);return;}
+  if(cmd==6||cmd==7){unsigned total=view.mode==1?pp_warehouse_count(view.game):PP_FISH_COUNT,pages=(total+5)/6;view.page=pp_page_move(view.page,pages,cmd==7);show(view.mode);return;}
   if(cmd>=100&&cmd<106){unsigned slot=view.page*6+cmd-100;if(pp_fishing_partner_select(view.game,slot)==PP_OK)show(0);return;}
   if(cmd>=200&&cmd<206){view.detail=view.page*6+cmd-200;show(3);return;}
   if(cmd==8)show(2);
@@ -147,7 +147,7 @@ static void pages(void){
       snprintf(s,sizeof(s),"%u次",(unsigned)view.game->fish_caught[n]);caption_at(b,s,0,59,72,&pp_font_12,0x94baac);
     }
   }
-  if(pages>1)for(unsigned side=0;side<2;side++){lv_obj_t *b=control("",side?298:18,158,44,44,side?7:6);pp_nav_apply(b,side);}
+  for(unsigned side=0;side<2;side++)if(pp_page_can_move(view.page,pages,side)){lv_obj_t *b=control("",side?298:18,158,44,44,side?7:6);pp_nav_apply(b,side);}
   if(view.mode==1&&view.game->fishing_partner)control("暂不陪钓",116,260,128,32,5);
   pp_footer_back(control("",158,298,44,44,1));
 }

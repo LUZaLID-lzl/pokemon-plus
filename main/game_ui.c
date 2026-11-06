@@ -1908,8 +1908,8 @@ static void action(lv_event_t *e) {
   if(cmd==24 && g->legend.active){pp_ui_open(g->wild.phase>=PP_WILD_WON?23:6);return;}
   if(cmd>=700 && cmd<700+PP_LEGEND_COUNT){legend_selected=cmd-700;pp_ui_open(25);return;}
   if(cmd==710){r=pp_legend_start(g,legend_selected,selected);if(r==PP_OK)pp_ui_open(6);else notice(!pp_legend_unlocked(g)?"先集齐八枚徽章":r==PP_NOT_READY?"需清醒、健康30、精力3":pp_message(r));return;}
-  if(cmd==720 || cmd==721){app_page^=1;pp_ui_open(1);return;}
-  if(cmd==722 || cmd==723){unsigned pages=(bag_entries(NULL)+BAG_PAGE_SIZE-1)/BAG_PAGE_SIZE;if(!pages)pages=1;bag_page=(bag_page+(cmd==723?1:pages-1))%pages;pp_ui_open(2);return;}
+  if(cmd==720 || cmd==721){app_page=pp_page_move(app_page,2,cmd==721);pp_ui_open(1);return;}
+  if(cmd==722 || cmd==723){unsigned pages=(bag_entries(NULL)+BAG_PAGE_SIZE-1)/BAG_PAGE_SIZE;if(!pages)pages=1;bag_page=pp_page_move(bag_page,pages,cmd==723);pp_ui_open(2);return;}
   if(cmd>=730 && cmd<730+PP_LEGEND_COUNT){r=pp_legend_egg_use(g,cmd-730);if(r==PP_OK)pp_ui_open(0);notice(r==PP_OK?g->log[3]:pp_message(r));return;}
   if(cmd==655 || (cmd==6 && g->wild.phase>=PP_WILD_BATTLE)){pp_ui_open(g->wild.phase>=PP_WILD_WON?23:6);return;}
 
@@ -1933,7 +1933,7 @@ static void action(lv_event_t *e) {
   if (cmd == 1 && current == 12) {pp_ui_open(8);return;}
   if(cmd==180 || cmd==184) {replacement_slot=cmd==184?g->count:selected;warehouse_swap=true;reserve_page=0;pp_ui_open(16);return;}
   if(cmd==181) {bool return_list=current==26&&info_from_warehouse;r=pp_reserve_pet(g,selected);if(r==PP_OK){home_remove_pet(selected);selected=0;pp_ui_open(return_list?16:0);}else notice(pp_message(r));return;}
-  if(cmd==182 || cmd==183) {unsigned pages=(warehouse_view_count()+WAREHOUSE_PAGE_SIZE-1)/WAREHOUSE_PAGE_SIZE;if(pages)reserve_page=(reserve_page+(cmd==183?1:pages-1))%pages;pp_ui_open(16);return;}
+  if(cmd==182 || cmd==183) {unsigned pages=(warehouse_view_count()+WAREHOUSE_PAGE_SIZE-1)/WAREHOUSE_PAGE_SIZE;reserve_page=pp_page_move(reserve_page,pages,cmd==183);pp_ui_open(16);return;}
   if(cmd>=400 && cmd<400+PP_RESERVES) {
     r=pp_replace_pet(g,replacement_slot,cmd-400);
     if(r==PP_OK){home_reset_pet(replacement_slot);selected=replacement_slot;pp_ui_open(0);}else replacement_failed(r);return;
@@ -2052,18 +2052,18 @@ static void action(lv_event_t *e) {
     return;
   } else if (cmd == 170 || cmd == 171) {
     unsigned pages=collection_pages();
-    dex_page = (dex_page + (cmd == 171 ? 1 : pages-1)) % pages;
+    dex_page = pp_page_move(dex_page,pages,cmd==171);
     pp_ui_open(8);
     return;
   } else if (cmd >= 300 && cmd <= 300 + PP_QUALITY_COUNT) {
     collection_quality=cmd-300;dex_page=0;pp_ui_open(8);return;
   } else if (cmd == 172 || cmd == 173) {
-    scene_page = (scene_page + (cmd == 173 ? 1 : PP_SCENES-1)) % PP_SCENES;
+    scene_page = pp_page_move(scene_page,PP_SCENES,cmd==173);
     pp_ui_open(9);
     return;
   } else if (cmd == 175 || cmd == 176) {
     unsigned pages=(PP_DEX_COUNT+PETDEX_PAGE_SIZE-1)/PETDEX_PAGE_SIZE;
-    petdex_page=(petdex_page+(cmd==176?1:pages-1))%pages;
+    petdex_page=pp_page_move(petdex_page,pages,cmd==176);
     pp_ui_open(15);
     return;
   } else if (cmd == 174) {
@@ -2275,7 +2275,8 @@ static void app_menu_view(void) {
     if(pages[i]==24 && !pp_legend_unlocked(g))legend_lock(tile,49,5,0xa6a0b8);
   }
   for(unsigned i=0;i<2;i++){int w=i==app_page?12:4;legend_shape(screen,171+(int)i*18-w/2,285,w,4,i==app_page?0xbadcc4:0x4d6c74,2);}
-  switch_arrow(screen,0,720,false);switch_arrow(screen,0,721,true);
+  if(app_page) switch_arrow(screen,0,720,false);
+  if(app_page<1) switch_arrow(screen,0,721,true);
 }
 static void scene_menu_view(void) {
   menu_theme();char s[80];text(subtitle,pp_scene_names[scene_page]);
@@ -2290,7 +2291,7 @@ static void scene_menu_view(void) {
   lv_obj_remove_flag(window,LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_t *im=lv_image_create(window);pp_image_set_src(im,scene_paths[scene_page]);
   lv_obj_set_pos(im,0,-108);lv_obj_remove_flag(im,LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLLABLE);
-  for(unsigned side=0;side<2;side++)
+  for(unsigned side=0;side<2;side++)if(pp_page_can_move(scene_page,PP_SCENES,side))
     switch_arrow(screen,0,side?173:172,side);
   lv_obj_t *state=legend_shape(screen,102,226,156,20,0x102b34,10);
   lv_obj_set_style_bg_opa(state,218,0);
@@ -2745,8 +2746,8 @@ void pp_ui_open(unsigned page) {
         lv_obj_add_flag(gym_guards,LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(gym_guards,action,LV_EVENT_CLICKED,(void *)(intptr_t)522);
       }
-      for(unsigned side=0;side<2;side++) {
-        unsigned destination=(gym_selected+(side?1:PP_GYM_COUNT-1))%PP_GYM_COUNT;
+      for(unsigned side=0;side<2;side++)if(pp_page_can_move(gym_selected,PP_GYM_COUNT,side)) {
+        unsigned destination=pp_page_move(gym_selected,PP_GYM_COUNT,side);
         switch_arrow(body,76,540+destination,side);
       }
     }
@@ -2840,7 +2841,8 @@ void pp_ui_open(unsigned page) {
       if(pages>1) {
       snprintf(s,sizeof(s),"%u / %u",petdex_page+1,pages);
       lv_obj_t *l=label(screen,s,144,282,72,0x6e8a9b);lv_obj_set_style_text_font(l,&pp_font_12,0);
-      switch_arrow(screen,0,175,false);switch_arrow(screen,0,176,true);
+      if(pp_page_can_move(petdex_page,pages,false))switch_arrow(screen,0,175,false);
+      if(pp_page_can_move(petdex_page,pages,true))switch_arrow(screen,0,176,true);
       }
     }
     if (page == 14) {
@@ -2874,7 +2876,8 @@ void pp_ui_open(unsigned page) {
         if(pages>1) {
           snprintf(s,sizeof(s),"%u / %u",bag_page+1,pages);
           lv_obj_t *page_label=label(screen,s,150,86,60,0x799b9c);lv_obj_set_style_text_font(page_label,&pp_font_12,0);
-          switch_arrow(screen,0,722,false);switch_arrow(screen,0,723,true);
+          if(pp_page_can_move(bag_page,pages,false))switch_arrow(screen,0,722,false);
+          if(pp_page_can_move(bag_page,pages,true))switch_arrow(screen,0,723,true);
         }
       }
       if(page==2 && !total)label(body,"背包空空的",65,94,230,0x91adaf);
@@ -3108,7 +3111,7 @@ void pp_ui_open(unsigned page) {
         lv_obj_set_style_bg_color(dot,color(c),0);lv_obj_set_style_bg_opa(dot,owned?255:110,0);
         lv_obj_align(dot,LV_ALIGN_BOTTOM_MID,0,0);lv_obj_remove_flag(dot,LV_OBJ_FLAG_CLICKABLE);
       }
-      if (pages>1) for (unsigned side=0;side<2;side++)
+      for (unsigned side=0;side<2;side++)if(pp_page_can_move(dex_page,pages,side))
         switch_arrow(screen,0,170+side,side);
     }
     if(page==9)scene_menu_view();
@@ -3129,7 +3132,8 @@ void pp_ui_open(unsigned page) {
         lv_label_set_long_mode(l,LV_LABEL_LONG_DOT);lv_obj_set_height(l,15);
         snprintf(s,sizeof(s),"Lv.%u",p.growth.level);l=label(tile,s,2-inset,48-inset,66,0x95c8af);lv_obj_set_style_text_font(l,&pp_font_12,0);
       }
-      if(pages>1){switch_arrow(screen,0,182,false);switch_arrow(screen,0,183,true);}
+      if(pp_page_can_move(reserve_page,pages,false))switch_arrow(screen,0,182,false);
+      if(pp_page_can_move(reserve_page,pages,true))switch_arrow(screen,0,183,true);
       lv_obj_t *sort=button(screen,"",208,288,44,44,773);pp_nav_apply(sort,false);
       lv_obj_remove_event_cb(sort,pp_nav_draw);lv_obj_add_event_cb(sort,pp_nav_sort_draw,LV_EVENT_DRAW_MAIN,(void *)(uintptr_t)warehouse_sort_mode);
     }

@@ -457,7 +457,7 @@ static void tap_bag_item(lv_indev_t *in,unsigned item,unsigned ms) {
 static void tap_app(lv_indev_t *in,unsigned entry){
   assert(pp_ui_page()==1 && entry<14);
   unsigned page=entry/9,slot=entry%9;
-  if(pp_ui_app_page()!=page)tap(in,320,180,80);
+  if(pp_ui_app_page()!=page)tap(in,page?320:40,180,80);
   unsigned cols=page&&slot/3==1?2:3;
   tap(in,page?(360-(int)cols*84+20)/2+(int)(slot%3)*84+32:106+(int)(slot%3)*74,page?136+(int)(slot/3)*84:100+(int)(slot/3)*72,80);
 }
@@ -521,6 +521,7 @@ static void wild_fixture(const char *phase) {
   if(!strcmp(phase,"caught-ball"))game.balls=1;
   assert(pp_valid(&game));
 }
+#include "pagination_smoke.h"
 int main(int argc, char **argv) {
   bool conflict_smoke=false,conflict_preview=false;
   bool achievements_smoke=false, pat_smoke=false, interaction_smoke=false;
@@ -551,6 +552,7 @@ int main(int argc, char **argv) {
   bool scene_set=false,settings_smoke=false,scene_damage=false;
   unsigned display_flags=PP_UI_DISPLAY_DEFAULT;
   int battery_percent=72;bool battery_charging=false;
+  bool pagination_smoke=false;
   bool demo = false, smoke = false, ambient_smoke = false, story_smoke = false, evolution_smoke = false, travel_smoke = false;
   for (int i = 1; i < argc; i++) {
     size_t length=strlen(argv[i]);
@@ -622,6 +624,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--notice") && i+1<argc)
       notice_text=argv[++i];
     else if(!strcmp(argv[i],"--menu-smoke"))menu_smoke=true;
+    else if(!strcmp(argv[i],"--pagination-smoke"))menu_smoke=pagination_smoke=true;
     else if(!strcmp(argv[i],"--battle-types-smoke"))battle_types_smoke=true;
     else if(!strcmp(argv[i],"--immunity-smoke"))immunity_smoke=true;
     else if(!strcmp(argv[i],"--completion-smoke"))completion_smoke=training_growth_smoke=true;
@@ -1190,7 +1193,7 @@ int main(int argc, char **argv) {
     uint32_t before=pp_checksum(&game);tap(in,320,180,80);assert(pp_ui_page()==2&&visible_labels(lv_screen_active(),"2 / 2")==1);
     check_safe_buttons(lv_screen_active());
     tap(in,40,180,80);assert(visible_labels(lv_screen_active(),"1 / 2")==1&&pp_checksum(&game)==before);
-    tap(in,40,180,80);assert(visible_labels(lv_screen_active(),"2 / 2")==1&&pp_checksum(&game)==before);
+    tap(in,40,180,80);assert(visible_labels(lv_screen_active(),"1 / 2")==1&&pp_checksum(&game)==before);
     memset(game.legend.eggs,0,sizeof(game.legend.eggs));pp_ui_open(2);pump(80);assert(!visible_labels(lv_screen_active(),"2 / 2")&&!visible_labels(lv_screen_active(),"1 / 2"));
     for(unsigned target=0;target<PP_LEGEND_COUNT;target++) {
       for(unsigned i=0;i<5;i++)game.legend.eggs[i]=1;
@@ -1209,7 +1212,7 @@ int main(int argc, char **argv) {
     pp_ui_open(2);pump(100);assert(visible_labels(lv_screen_active(),"背包空空的")==1);
     assert(!visible_labels(lv_screen_active(),"×0")&&!visible_labels(lv_screen_active(),"1 / 2"));check_safe_buttons(lv_screen_active());
     if(frames_dir){char path[640];snprintf(path,sizeof(path),"%s/bag-empty.ppm",frames_dir);screenshot(path);}
-    puts("PASS: eight shop targets, central draw, 33ms and stalled partial/full frames, repeated-click/BOOT guard, screen-off pause and exact single award, no bag categories/names, owned-only 4-column 0/8/9/13 entries, 12 per page, wrap/clamp, pure pagination, all5 egg targets and circular safety; full essence use");
+    puts("PASS: eight shop targets, central draw, 33ms and stalled partial/full frames, repeated-click/BOOT guard, screen-off pause and exact single award, no bag categories/names, owned-only 4-column 0/8/9/13 entries, 12 per page, bounded paging/clamp, pure pagination, all5 egg targets and circular safety; full essence use");
     lv_indev_delete(in);pp_dispose(&game);return 0;
   }
   if(conflict_preview){pump(50);assert(pp_ui_home_conflict_preview(0,1,move_slot));}
@@ -1410,8 +1413,8 @@ int main(int argc, char **argv) {
     pp_ui_open(16);pump(100);assert(visible_labels(lv_screen_active(),"9只    1 / 1")==1 && visible_labels(lv_screen_active(),"Lv.1")==9);
     assert(pp_test_hatch(&game)==PP_OK);pp_ui_open(16);pump(100);
     assert(visible_labels(lv_screen_active(),"10只    1 / 2")==1 && visible_labels(lv_screen_active(),"Lv.1")==9);
-    tap(in,40,180,80);assert(visible_labels(lv_screen_active(),"10只    2 / 2")==1 && visible_labels(lv_screen_active(),"Lv.1")==1);check_safe_buttons(lv_screen_active());
-    tap(in,320,180,80);assert(visible_labels(lv_screen_active(),"10只    1 / 2")==1);
+    tap(in,320,180,80);assert(visible_labels(lv_screen_active(),"10只    2 / 2")==1 && visible_labels(lv_screen_active(),"Lv.1")==1);check_safe_buttons(lv_screen_active());
+    tap(in,40,180,80);assert(visible_labels(lv_screen_active(),"10只    1 / 2")==1);
     while(pp_warehouse_count(&game)<17)assert(pp_test_hatch(&game)==PP_OK);
     pp_rename(&game,true,0,"tuan");pp_ui_create(&game);pp_ui_open(1);pump(100);if(pp_ui_app_page())tap(in,40,180,80);assert(pp_ui_app_page()==0);
     tap_app(in,3);assert(pp_ui_page()==16);check_safe_buttons(lv_screen_active());
@@ -1894,7 +1897,7 @@ int main(int argc, char **argv) {
     if(training_smoke){tap_app(in,1);assert(pp_ui_page()==33);}
     for(unsigned n=0;n<training_scene;n++)tap(in,320,180,80);
     assert(pp_training_view_mode()==0);check_safe_buttons(lv_screen_active());
-    if(training_smoke){for(unsigned n=0;n<6;n++){tap(in,320,180,80);check_safe_buttons(lv_screen_active());}assert(pp_training_view_probe()->phase==PP_TRAINING_SELECT);}
+    if(training_smoke){for(unsigned n=training_scene;n+1<PP_TRAINING_SCENES;n++){tap(in,320,180,80);check_safe_buttons(lv_screen_active());}for(unsigned n=PP_TRAINING_SCENES-1;n>training_scene;n--)tap(in,40,180,80);assert(pp_training_view_probe()->phase==PP_TRAINING_SELECT);}
     if(training_smoke || strcmp(training_phase,"scene")){
       tap(in,180,276,80);assert(pp_training_view_mode()==1);check_safe_buttons(lv_screen_active());
       tap(in,104,110,80);if(training_party>1)tap(in,256,110,80);if(training_party>2)tap(in,180,110,80); /* Select only partners placed in the courtyard. */
@@ -2090,6 +2093,7 @@ int main(int argc, char **argv) {
     }
     lv_indev_delete(in);
   }
+  if(pagination_smoke){pagination_smoke_run(frames_dir);return 0;}
   if(menu_smoke){
     lv_indev_t *in=lv_indev_create();lv_indev_set_type(in,LV_INDEV_TYPE_POINTER);lv_indev_set_read_cb(in,pointer);pump(100);
     uint32_t before=pp_checksum(&game),reads=pp_image_probe().file_reads,rng=game.rng;
@@ -2106,7 +2110,7 @@ int main(int argc, char **argv) {
     reads=pp_image_probe().file_reads;pump(45000);assert(pp_image_probe().file_reads==reads && game.rng==rng);
     pp_ui_open(9);pump(100);assert(pp_ui_scene_selected()==game.scene);check_safe_buttons(lv_screen_active());
     for(unsigned i=0;i<PP_SCENES;i++){
-      tap(in,320,180,80);unsigned selected=(i+1)%PP_SCENES;
+      tap(in,320,180,80);unsigned selected=i+1<PP_SCENES?i+1:PP_SCENES-1;
       assert(pp_ui_scene_selected()==selected);check_safe_buttons(lv_screen_active());
       char path[640];snprintf(path,sizeof(path),"%s%s/scenes/%u.bin",root?"S:":"",root?root:"S:/assets",selected);
       lv_obj_t *im=visible_image(lv_screen_active(),pp_image_descriptor(path));assert(im);
@@ -2114,7 +2118,7 @@ int main(int argc, char **argv) {
       assert(area.x1==0 && area.y1==108 && area.x2==359 && area.y2==251);
       assert(lv_obj_get_x(im)==0 && lv_obj_get_y(im)==-108 && lv_obj_get_width(im)==360 && lv_obj_get_height(im)==360);
     }
-    for(unsigned i=0;i<PP_SCENES;i++){tap(in,40,180,80);assert(pp_ui_scene_selected()==PP_SCENES-1-i);}
+    for(unsigned i=0;i<PP_SCENES;i++){tap(in,40,180,80);assert(pp_ui_scene_selected()==(i+1<PP_SCENES?PP_SCENES-2-i:0));}
     assert(pp_checksum(&game)==before);
     tap(in,180,278,80);assert(pp_checksum(&game)==before); /* active disabled */
     tap(in,320,180,80);game.coins=0;before=pp_checksum(&game);
@@ -2129,7 +2133,7 @@ int main(int argc, char **argv) {
     game.scene=0;game.scenes=1;game.coins=10000;
     for(unsigned d=0;pp_prosperity(&game)<pp_scene_required(11)-1;d++){assert(d<PP_DEX_COUNT);game.dex_history[d/8]|=1u<<(d%8);}
     pp_tick(&game,0,0);pp_ui_open(1);pp_ui_open(9);pump(100);
-    tap(in,40,180,80);assert(pp_ui_scene_selected()==PP_SCENE_REWARD);before=pp_checksum(&game);
+    for(unsigned i=1;i<PP_SCENES;i++)tap(in,320,180,80);assert(pp_ui_scene_selected()==PP_SCENE_REWARD);before=pp_checksum(&game);
     tap(in,180,278,80);assert(pp_checksum(&game)==before&&pp_ui_page()==9&&!(game.scenes&(1u<<PP_SCENE_REWARD)));
     tap(in,40,180,80);assert(pp_ui_scene_selected()==11);tap(in,180,278,80);assert(pp_ui_page()==9&&game.scene==0);
     for(unsigned d=0;pp_prosperity(&game)<pp_scene_required(11);d++){assert(d<PP_DEX_COUNT);game.dex_history[d/8]|=1u<<(d%8);}
@@ -2138,7 +2142,7 @@ int main(int argc, char **argv) {
     for(unsigned d=0;pp_prosperity(&game)<pp_scene_required(PP_SCENE_REWARD);d++){assert(d<PP_DEX_COUNT);game.dex_history[d/8]|=1u<<(d%8);}
     pp_tick(&game,0,0);pp_ui_open(9);tap(in,180,278,80);assert(pp_ui_page()==0&&game.scene==PP_SCENE_REWARD&&game.coins==10000);
     reads=pp_image_probe().file_reads;pump(45000);assert(pp_image_probe().file_reads==reads && game.rng==rng && pp_valid(&game));
-    lv_indev_delete(in);puts("PASS: scene13 prosperity threshold, locked below 125, free unlock/use; APP fourteen ordered actual card entries, both pagination directions, all returns, legendary lock; scene wrap/current/owned/locked, prosperity unlock without spending coins, reopen selection, circular-safe controls, idle zero image reads/RNG changes");return 0;
+    lv_indev_delete(in);puts("PASS: scene13 prosperity threshold, locked below 125, free unlock/use; APP fourteen ordered actual card entries, both pagination directions, all returns, legendary lock; scene bounded paging/current/owned/locked, prosperity unlock without spending coins, reopen selection, circular-safe controls, idle zero image reads/RNG changes");return 0;
   }
   if(gift_smoke){
     lv_indev_t *in=lv_indev_create();lv_indev_set_type(in,LV_INDEV_TYPE_POINTER);lv_indev_set_read_cb(in,pointer);

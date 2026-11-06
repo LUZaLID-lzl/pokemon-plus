@@ -73,8 +73,8 @@ static void action(lv_event_t *e){
   }return;
  }
  if(cmd==3||cmd==4){
-  if(!view.mode)view.scene=(view.scene+(cmd==3?5:1))%6;
-  else if(view.mode==1){unsigned pages=(view.game->count+8)/9;if(pages)view.list=(view.list+(cmd==3?pages-1:1))%pages;}
+  if(!view.mode)view.scene=pp_page_move(view.scene,PP_TRAINING_SCENES,cmd==4);
+  else if(view.mode==1){unsigned pages=(view.game->count+8)/9;view.list=pp_page_move(view.list,pages,cmd==4);}
   show();return;
  }
  if(cmd>=100){
@@ -248,7 +248,7 @@ static void show(void){
   view.found=caption("",54,251,252,&pp_font_12,0xd8e2cb);
   search_tick();
  }
- if(view.mode<2 && (!view.mode||view.game->count>9))for(unsigned side=0;side<2;side++){lv_obj_t *b=control("",side?298:18,158,44,44,side?4:3);pp_nav_apply(b,side);}
+ if(view.mode<2)for(unsigned side=0;side<2;side++)if(pp_page_can_move(view.mode?view.list:view.scene,view.mode?(view.game->count+8)/9:PP_TRAINING_SCENES,side)){lv_obj_t *b=control("",side?298:18,158,44,44,side?4:3);pp_nav_apply(b,side);}
  view.back=control("",158,298,44,44,1);pp_footer_back(view.back);if(view.mode==2)exit_control();
 }
 static void tick(lv_timer_t *timer){

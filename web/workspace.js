@@ -1,3 +1,4 @@
+import {pageCanMove} from './pagination.mjs?v=bounded1';
 // Resource browsing is separate from the native-coordinate firmware preview.
 export function createWorkspace({manifest,resources,base,revision,resourceCard,detail,showAnimation,onFilter,renderCollectionToolbar,getCollectionQuality,previewPet}) {
  const $=s=>document.querySelector(s);
@@ -128,8 +129,8 @@ export function createWorkspace({manifest,resources,base,revision,resourceCard,d
   renderCollectionToolbar();
   const pager=$('#resource-pagination');pager.replaceChildren();pager.hidden=total<=1;
   if(total>1){const change=n=>{pageIndex=n;positions.set(filter,n);render();$('.library-title').scrollIntoView({block:'start',behavior:'instant'})};
-   const prev=button('<',()=>change(pageIndex-1));prev.className='switch-arrow';prev.setAttribute('aria-label','上一页');prev.disabled=pageIndex===0;
-   const next=button('>',()=>change(pageIndex+1));next.className='switch-arrow';next.setAttribute('aria-label','下一页');next.disabled=pageIndex===total-1;
+   const prev=button('<',()=>change(pageIndex-1));prev.className='switch-arrow';prev.setAttribute('aria-label','上一页');prev.hidden=!pageCanMove(pageIndex,total,false);
+   const next=button('>',()=>change(pageIndex+1));next.className='switch-arrow';next.setAttribute('aria-label','下一页');next.hidden=!pageCanMove(pageIndex,total,true);
    const label=node('span','',`${pageIndex+1} / ${total} · ${pageIndex*size+1}–${Math.min((pageIndex+1)*size,list.length)}`);label.setAttribute('role','status');pager.append(prev,label,next);
   }
  }

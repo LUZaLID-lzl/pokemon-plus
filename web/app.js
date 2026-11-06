@@ -19,9 +19,10 @@ import {createHomeBehavior,homeKinds,homeScenePatrol} from './home-behavior.mjs?
 import {groundProject,routeSample,groundAdvance} from './home-navigation.mjs?v=nestwalk3';
 import {habitatPets,hatchPool,encounterPool} from './habitats.js?v=regions2';
 import {createHudSettings} from './hud-settings.js?v=autosupply1-batterybag1';
-import {appMenuPages,appMenuLabels,appMenuPosition,createSceneMenu} from './menu-preview.mjs?v=variety1';
+import {pageCanMove,pageMove} from './pagination.mjs?v=bounded1';
+import {appMenuPages,appMenuLabels,appMenuPosition,createSceneMenu} from './menu-preview.mjs?v=bounded1-variety1';
 import {createLegendPreview,isLegend,legendIds} from './legend-preview.mjs?v=legendstyle2';
-import {createWorkspace} from './workspace.js?v=switcharrows1-workspace3-skills316-ready-legend1';
+import {createWorkspace} from './workspace.js?v=bounded1-switcharrows1-workspace3-skills316-ready-legend1';
 import {createWildPreview,highestWildPartner} from "./wild-preview.mjs?v=variety1";
 import {createHatchPreview} from './hatch-preview.js?v=traininggrowth2-eggtime1-scenenests1';
 import {eggGlow} from './egg-glow.mjs?v=eggdot1';
@@ -34,7 +35,7 @@ import {lakePatrol,lakeApproach,lakeDrop,lakeInFront,lakeNearestPhase} from './s
 import {sampleSceneEffects,drawSceneEffects} from './scene-effects.js?v=scene-fx14';
 import {createAnimationPlayer} from './animation-player.js?v=0211-pets136-copy1';
 import {collectionItems,createCollectionDemo,ownsAchievement} from './collection.js?v=achievements1';
-const assetRevision='warehousesort2-settingsmenu1-autosupply1-petcard1-petinfotypes1-warehouseidle1-trainingxp2-travelmotion2-shopreel2-relations3-relations2-shoppolish2-relations1-battletypes1-shoplottery1-immunity1-shoppurchase1-completionqueue2-variety1-batterybolt1-scene83fpsrestore1-petpatrolrestore1-sceneusehome1-scenerevert120ms1-ambient33ms1-trainingsmooth1-trainingresult2-pettalk1-hospitalpace1-boothome1-bag4cols1-itemdrop1-trainingheader1-scrolltraining2-entryall1-entry1-traininghud1-training5-nestwalk3-batterycharge1-hospitalcare1-hospitaljoy1-hospital1-holdhome1-shopprice1-pondright1-pondabove1-pondicons1-pondwind1-bagorder1-fishingdex1-bagpages1-itemgrid1-essence1-wildauto1-lowername1-fishingopen1-homeconflict1-travelconfirm1-hatchreveal1-navlayout1-warehouse9-switchpos1-switcharrows1-sceneblur1-scenepanorama1-dexorder1-eggtime1-apporder2-fishing2-scenereward1-sleep1-menubg2-travelready2-warehouseicon2-appspacing2-scenenests6-eggdot1-grid9-gymbusy1-homeinteract2-travelsettlement1-patdaily20-1-rosterreturn1-regions1-gymrecommend1-achievements1-hatchrandom1-batterybag1-settingsver1-battle15x1-wildresult3-apporder1-gymicon1-capturepixel1-warehouse1-0320-menustyle1-giftfind1-legendstyle2-pets151-scenes-clock38-unowned-collection-travel3-ready1-intro5-home1-gymstart1-scenefx3-branches2-vermilion1-gymstamp2-scenery2-citytitle1-doorteam1-doorfloor2-petinfo3-celadon1-fuchsia1-saffron1-cinnabar1-viridian1-skills151b-hatchicon1-toast1-wild3-fxvisible1-weatherfull1-ambientfull2-cometmaple2-skycomet1-lake13b-homespace1-fxchance30-settingsswitch1-treeheight1-treecherry1-treedepth1-cavebats1-tumbleweed3-skycloud1-skills316-level60-ready';
+const assetRevision='bounded1-warehousesort2-settingsmenu1-autosupply1-petcard1-petinfotypes1-warehouseidle1-trainingxp2-travelmotion2-shopreel2-relations3-relations2-shoppolish2-relations1-battletypes1-shoplottery1-immunity1-shoppurchase1-completionqueue2-variety1-batterybolt1-scene83fpsrestore1-petpatrolrestore1-sceneusehome1-scenerevert120ms1-ambient33ms1-trainingsmooth1-trainingresult2-pettalk1-hospitalpace1-boothome1-bag4cols1-itemdrop1-trainingheader1-scrolltraining2-entryall1-entry1-traininghud1-training5-nestwalk3-batterycharge1-hospitalcare1-hospitaljoy1-hospital1-holdhome1-shopprice1-pondright1-pondabove1-pondicons1-pondwind1-bagorder1-fishingdex1-bagpages1-itemgrid1-essence1-wildauto1-lowername1-fishingopen1-homeconflict1-travelconfirm1-hatchreveal1-navlayout1-warehouse9-switchpos1-switcharrows1-sceneblur1-scenepanorama1-dexorder1-eggtime1-apporder2-fishing2-scenereward1-sleep1-menubg2-travelready2-warehouseicon2-appspacing2-scenenests6-eggdot1-grid9-gymbusy1-homeinteract2-travelsettlement1-patdaily20-1-rosterreturn1-regions1-gymrecommend1-achievements1-hatchrandom1-batterybag1-settingsver1-battle15x1-wildresult3-apporder1-gymicon1-capturepixel1-warehouse1-0320-menustyle1-giftfind1-legendstyle2-pets151-scenes-clock38-unowned-collection-travel3-ready1-intro5-home1-gymstart1-scenefx3-branches2-vermilion1-gymstamp2-scenery2-citytitle1-doorteam1-doorfloor2-petinfo3-celadon1-fuchsia1-saffron1-cinnabar1-viridian1-skills151b-hatchicon1-toast1-wild3-fxvisible1-weatherfull1-ambientfull2-cometmaple2-skycomet1-lake13b-homespace1-fxchance30-settingsswitch1-treeheight1-treecherry1-treedepth1-cavebats1-tumbleweed3-skycloud1-skills316-level60-ready';
 const {version:appVersion}=await fetch(`version.json?v=${assetRevision}`).then(r=>{if(!r.ok)throw Error('Version unavailable');return r.json()});
 document.querySelector('footer span').firstChild.textContent=`v${appVersion} 已同步 `;
 let ambientStart=performance.now();
@@ -267,6 +268,7 @@ function drawWarehouseSortIcon(){
  }
 }
 function drawSwitchArrow(next){drawNavArrow(next?298:18,158,next)}
+function drawPageArrows(index,total){for(const next of [false,true])if(pageCanMove(index,total,next))drawSwitchArrow(next)}
 function drawFooterText(s,x=116,y=260,w=128,h=32){
  ctx.save();const rows=Math.floor(h/2);for(let pass=0;pass<2;pass++)for(let row=0;row<rows;row++){const edge=Math.min(row,rows-1-row),inset=edge===0?8:edge===1?4:edge===2?2:0,py=y+row*2+(pass?0:2);ctx.fillStyle=!pass?'#112e36':row===rows-1?'#397d6c':'#81cbb0';ctx.fillRect(x+inset,py,w-inset*2,2);if(pass&&row>0&&row<rows-1){ctx.fillStyle=row===1?'#3c7462':'#28564e';ctx.fillRect(x+inset+2,py,w-inset*2-4,2)}}text(s,x+w/2,y+h/2+5,w<96?12:14,'#e5e9e2');ctx.restore();
 }
@@ -301,7 +303,7 @@ function drawItemGrid(){
  text(String(coins),190,81,14,'#83c6b3');image('hud/coin.png',157,68,16,16);
  const {entries,pages}=itemGrid();const reel=page==='shop'&&shopSpin?shopReelView(shopSpin.item,shopSpin.elapsed):null;
  if(page==='bag'&&!entries.length)text('背包空空的',180,184,14,'#91adaf');
- if(page==='bag'&&pages>1){text(`${bagPage+1} / ${pages}`,180,97,12,'#799b9c');drawSwitchArrow(false);drawSwitchArrow(true)}
+ if(page==='bag'&&pages>1){text(`${bagPage+1} / ${pages}`,180,97,12,'#799b9c');drawPageArrows(bagPage,pages)}
  entries.forEach((item,slot)=>{
   const {x,y,w,h}=itemCardPosition(slot),egg=item.legend!==undefined;
   const lit=reel?.visible&&reel.slot===slot;
@@ -319,7 +321,7 @@ function drawWarehouse(){
   const pets=warehousePets(),pages=Math.max(1,Math.ceil(pets.length/warehousePageSize));warehousePage%=pages;text(`${pets.length}只    ${warehousePage+1} / ${pages}`,180,74,12,'#94b5b4');
   if(!pets.length)text('仓库空空的',180,165,14,'#91adaf');
   pets.slice(warehousePage*warehousePageSize,warehousePage*warehousePageSize+warehousePageSize).forEach((p,i)=>{const x=warehouseCardX(i,Math.min(warehousePageSize,pets.length-warehousePage*warehousePageSize)),y=84+Math.floor(i/3)*68;box(x,y,72,66,'#173d40',12);if(evolutionDemo.state.active.includes(p.id)){ctx.save();ctx.strokeStyle='#9bd9b1';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x+1,y+1,70,64,11);ctx.stroke();ctx.restore()}image(`avatars/${p.art}-0.png`,x+16,y+1,40,40);text(shortName(p.nickname||manifest.pets[p.art].name,5),x+36,y+47,12,'#dce9d5');text(`Lv.${p.level}`,x+36,y+62,12,'#95c8af')});
-  if(pages>1){drawSwitchArrow(false);drawSwitchArrow(true)}
+  if(pages>1){drawPageArrows(warehousePage,pages)}
   drawWarehouseSortIcon();
  }else{
   const p=evolutionDemo.state.pets.find(p=>p.id===individualId);if(!p)return;
@@ -371,14 +373,14 @@ function drawPetDex(){
  drawMenuBackground();text('宠物图鉴',180,56,18);
  const list=[...manifest.pets].sort((a,b)=>a.nationalId-b.nationalId);
  list.slice(petDexPage*10,petDexPage*10+10).forEach((p,i)=>{const row=i<3?0:i<7?1:2,col=i-(row===0?0:row===1?3:7),w=row===1?52:62,x=(row===1?69:81)+col*(row===1?57:66),y=82+row*68,ax=x+(w-40)/2,owned=browserOwned.has(p.id),avatar=`avatars/${p.id}-0.png`;box(x,y,w,62,owned?'#183b41':'#111f2b',10);ctx.strokeStyle=owned?'#578d79':'#233644';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x+.5,y+.5,w-1,61,10);ctx.stroke();if(owned)image(avatar,ax,y+2,40,40);else{silhouette(avatar,ax,y+2);text('?',x+w/2,y+30,18,'#b9c6cc')}text(owned?p.name:String(p.nationalId).padStart(3,'0'),x+w/2,y+57,12,owned?'#d0e6d7':'#778a99')});
- if(list.length>10){text(`${petDexPage+1} / ${Math.ceil(list.length/10)}`,180,291,12,'#6e8a9b');drawSwitchArrow(false);drawSwitchArrow(true)}returnButton();
+ if(list.length>10){text(`${petDexPage+1} / ${Math.ceil(list.length/10)}`,180,291,12,'#6e8a9b');drawPageArrows(petDexPage,Math.ceil(list.length/10))}returnButton();
 }
 
 function drawSceneMenu(){
  ctx.clearRect(0,0,360,360);image('ui/menu-bg.png',0,0,360,360);const selected=sceneMenu.selected,state=sceneMenu.state;
  text(manifest.scenes[selected].name,180,86,18,'#f3e7cc');
  ctx.save();ctx.beginPath();ctx.rect(0,108,360,144);ctx.clip();image(`scenes/${selected}.png`,0,0,360,360);ctx.restore();
- drawSwitchArrow(false,158);drawSwitchArrow(true,158);box(102,226,156,20,'#102b34da',10);text(`${String(selected+1).padStart(2,'0')} / 13 · ${state==='active'?'使用中':state==='owned'?'已解锁':'未解锁'}`,180,241,12,'#c5d9c7');
+ drawPageArrows(selected,manifest.scenes.length);box(102,226,156,20,'#102b34da',10);text(`${String(selected+1).padStart(2,'0')} / 13 · ${state==='active'?'使用中':state==='owned'?'已解锁':'未解锁'}`,180,241,12,'#c5d9c7');
  ctx.globalAlpha=state==='owned'?1:.5;drawFooterText(state==='active'?'使用中':state==='owned'?'使用':`需解锁${sceneMenu.required}种宠物`,88,264,184,28);ctx.globalAlpha=1;returnButton();
 }
 function drawSceneBackground(){
@@ -389,6 +391,8 @@ function drawSceneBackground(){
 function updateSceneEffectControls(){
  const effect=sceneEffects[scene];
  document.querySelector('#scene-name').textContent=manifest.scenes[scene].name;
+ document.querySelector('#previous-scene').hidden=!pageCanMove(scene,manifest.scenes.length,false);
+ document.querySelector('#next-scene').hidden=!pageCanMove(scene,manifest.scenes.length,true);
  document.querySelector('#scene-effect-name').textContent=effect.name;
  document.querySelector('#scene-effect-icon').textContent=['❧','≈','❄','✧','✦','☄','≋','☂','☁','☄','🍁','≈'][effect.kind];
  document.querySelector('#scene-effect-play').setAttribute('aria-pressed',String(ambientPreview));
@@ -479,7 +483,7 @@ function drawCollection(){
  text(`${q} ${list.filter(x=>ownsCollection(x.id)).length}/${list.length}   ${dexPage+1}/${pages}`,180,73,12,'#87a6b9');
  ['全','普','精','稀','史','传','特'].forEach((name,i)=>{const quality=i?i-1:6,c=quality===6?'#d6e3ed':'#'+manifest.collection.qualities[quality].color;ctx.fillStyle=c;if(quality===collectionQuality){ctx.globalAlpha=.2;ctx.fillRect(74+i*31,81,28,24);ctx.globalAlpha=1}text(name,88+i*31,98,12,c)});
  list.slice(dexPage*64,dexPage*64+64).forEach((x,i)=>{const px=80+i%8*25,py=111+Math.floor(i/8)*22,owned=ownsCollection(x.id);ctx.globalAlpha=owned?1:.25;image(x.smallImage,px+1,py-1,20,20);ctx.globalAlpha=1;ctx.fillStyle='#'+manifest.collection.qualities[x.quality].color;ctx.fillRect(px+(owned?7:10),py+19,owned?8:3,2)});
- if(pages>1){drawSwitchArrow(false);drawSwitchArrow(true)}returnButton();
+ if(pages>1){drawPageArrows(dexPage,pages)}returnButton();
 }
 const template=await createAnimationPlayer({canvas,revision:assetRevision,drawScene:()=>{ctx.clearRect(0,0,360,360);drawSceneBackground()}});
 const clampHomeY=y=>Math.round(Math.max(115,Math.min(scene===12?214:208,y)));
@@ -503,14 +507,14 @@ function drawFishingMenu(){
   if(fishingMode===1){const p=pets[n];image(manifest.pets[p.art].frames[0],x+12,y,48,48);text(shortName(p.nickname||manifest.pets[p.art].name,5),x+36,y+59,12,'#e4eddb');text(p.id===evolutionDemo.state.fishingPartner?'陪钓中':`Lv.${p.level}`,x+36,y+73,12,'#9bd8b4');if(p.id===evolutionDemo.state.fishingPartner){ctx.strokeStyle='#9bd8b4';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,70,74)}}
   else{const f=fishCatalog[n],seen=evolutionDemo.state.fishCaught[n];ctx.globalAlpha=seen?1:.3;image(`fishing/thumb-${n}.png`,x+12,y+5,48,32);ctx.globalAlpha=1;text(seen?f.name:'???',x+36,y+56,12,colors[f.rarity]);text(`${seen}次`,x+36,y+72,12,'#94baac')}
  }
- if(pages>1){drawSwitchArrow(false);drawSwitchArrow(true)}if(fishingMode===1&&fishingPartner())drawFooterText('暂不陪钓');returnButton();
+ if(pages>1){drawPageArrows(fishingPage,pages)}if(fishingMode===1&&fishingPartner())drawFooterText('暂不陪钓');returnButton();
 }
 function fishingHits(){
  if(!fishingMode){hit('返回APP',158,298,44,44,()=>openPage('apps'));const b=hit('抛竿或收竿',116,260,128,32,()=>{try{fishingPreview.press(performance.now());drawFishing()}catch(e){toast(e.message)}});b.dataset.fishingAction='true';hit('选择陪钓伙伴',298,136,44,44,()=>{fishingPage=0;showFishingMode(1)});hit('打开鱼图鉴',298,180,44,44,()=>{fishingPage=0;showFishingMode(2)});return}
  hit('返回钓鱼',158,298,44,44,()=>showFishingMode(fishingMode===3?2:0));if(fishingMode===3)return;
  const pets=fishingReserves(),total=fishingMode===1?pets.length:fishCatalog.length,pages=Math.ceil(total/6);
  for(let i=0;i<6&&fishingPage*6+i<total;i++){const n=fishingPage*6+i,cols=Math.min(3,total-fishingPage*6-Math.floor(i/3)*3),x=(360-cols*78+6)/2+i%3*78,y=94+Math.floor(i/3)*82;hit(fishingMode===1?`陪钓：${pets[n].nickname||manifest.pets[pets[n].art].name}`:`鱼图鉴 ${n+1}：${fishCatalog[n].name}`,x,y,72,76,()=>{if(fishingMode===1){try{evolutionDemo.selectFishingPartner(pets[n].id);showFishingMode(0)}catch(e){toast(e.message)}}else{fishingDetail=n;showFishingMode(3)}})}
- if(pages>1)for(const [x,step]of [[18,-1],[298,1]])hit(step<0?'上一页':'下一页',x,158,44,44,()=>{fishingPage=(fishingPage+step+pages)%pages;showFishingMode(fishingMode)});
+ if(pages>1)for(const [x,step]of [[18,-1],[298,1]])if(pageCanMove(fishingPage,pages,step>0))hit(step<0?'上一页':'下一页',x,158,44,44,()=>{fishingPage=pageMove(fishingPage,pages,step>0);showFishingMode(fishingMode)});
  if(fishingMode===1&&fishingPartner())hit('暂不陪钓',116,260,128,32,()=>{evolutionDemo.selectFishingPartner(null);showFishingMode(0)});
 }
 function pondText(s,x,y,size,color){ctx.save();ctx.font=`500 ${size}px "Noto Sans SC",sans-serif`;ctx.textAlign='center';ctx.strokeStyle='#102d3b';ctx.lineWidth=2;ctx.strokeText(s,x,y);text(s,x,y,size,color);ctx.restore()}
@@ -581,14 +585,14 @@ function trainingHits(){
  if(trainingMode===2)hit('退出历练并立即结算',208,288,44,44,trainingExit);
  if(trainingMode===4){hit('再次历练',116,260,128,32,()=>{trainingMode=0;trainingRefresh()})}
  else if(trainingMode===0){
-  for(const [x,d]of [[18,-1],[298,1]])hit(d>0?'下一个历练场景':'上一个历练场景',x,158,44,44,()=>{trainingScene=(trainingScene+d+6)%6;trainingRefresh()});
+  for(const [x,d]of [[18,-1],[298,1]])if(pageCanMove(trainingScene,trainingScenes.length,d>0))hit(d>0?'下一个历练场景':'上一个历练场景',x,158,44,44,()=>{trainingScene=pageMove(trainingScene,trainingScenes.length,d>0);trainingRefresh()});
   hit('选择历练伙伴',116,260,128,32,()=>{trainingMode=1;trainingList=0;trainingError='';trainingRefresh()});
  }else if(trainingMode===1){
   const pets=evolutionDemo.state.active.map(id=>evolutionDemo.state.pets.find(p=>p.id===id)),pages=Math.max(1,Math.ceil(pets.length/9));trainingList%=pages;
   pets.slice(trainingList*9,trainingList*9+9).forEach((p,i)=>{const n=Math.min(9,pets.length-trainingList*9),row=Math.floor(i/3),cols=Math.min(3,n-row*3),x=(360-cols*76+4)/2+i%3*76,y=88+row*54;
    hit((p.nickname||manifest.pets[p.art].name)+' Lv.'+p.level+(evolutionDemo.state.active.includes(p.id)?' · 场景内':' · 仓库'),x,y,72,52,()=>{trainingError='';const at=trainingSelected.indexOf(p.id);if(at>=0)trainingSelected.splice(at,1);else if(trainingSelected.length<3)trainingSelected.push(p.id);else trainingError='最多选择3位伙伴';trainingRefresh()});
   });
-  if(pages>1)for(const [x,d]of [[18,-1],[298,1]])hit(d>0?'下一页伙伴':'上一页伙伴',x,158,44,44,()=>{trainingList=(trainingList+d+pages)%pages;trainingRefresh()});
+  if(pages>1)for(const [x,d]of [[18,-1],[298,1]])if(pageCanMove(trainingList,pages,d>0))hit(d>0?'下一页伙伴':'上一页伙伴',x,158,44,44,()=>{trainingList=pageMove(trainingList,pages,d>0);trainingRefresh()});
   hit('进入历练',116,260,128,32,()=>{try{if(trainingSelected.some(id=>!evolutionDemo.state.active.includes(id)))throw Error('仅限庭院内的伙伴');if(trainingSelected.includes(evolutionDemo.state.fishingPartner))throw Error('请先更换陪钓伙伴');training.start(trainingScene,trainingSelected);trainingWall=Date.now();trainingWasBusy=true;trainingMode=2;trainingActors=['',''];trainingEntryTimes=[1000,1000];trainingWalkTime=trainingAmbient=0;trainingLast=performance.now();trainingError='';trainingPhase=training.state.phase;trainingRefresh()}catch(e){trainingError=e.message;trainingRefresh()}});
  }
 }
@@ -673,8 +677,8 @@ function drawTraining(){
  text(trainingMode===1?'选择伙伴':s.name,180,55,18,'#f3edcf');
  if(trainingMode===0){box(110,65,140,20,panel+'aa',10);ctx.strokeStyle=accent+'2d';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(110.5,65.5,139,19,10);ctx.stroke();text(`Lv.${s.minLevel}–${s.maxLevel} · ${s.pool.length}种`,180,81,12,'#d6e1cb')}
  else text(trainingMode===1?(trainingError||`已选 ${trainingSelected.length} / 3 · 仅庭院伙伴`):`Lv.${s.minLevel}–${s.maxLevel} · ${s.search}`,180,81,12,'#b9cfbe');
- if(trainingMode===0){s.pool.slice(0,6).forEach((dex,i)=>{const p=manifest.pets.find(p=>p.nationalId===dex),x=80+i%3*76,y=99+Math.floor(i/3)*70;box(x-3,y-3,66,66,panel+'87',8);image(p.frames[0],x+6,y,48,48);text(p.name,x+30,y+58,12,'#e0e3ca')});drawFooterText('选择伙伴');drawSwitchArrow(false);drawSwitchArrow(true)}
- else if(trainingMode===1){const pets=evolutionDemo.state.active.map(id=>evolutionDemo.state.pets.find(p=>p.id===id)),n=Math.min(9,pets.length-trainingList*9);pets.slice(trainingList*9,trainingList*9+9).forEach((p,i)=>{const row=Math.floor(i/3),cols=Math.min(3,n-row*3),x=(360-cols*76+4)/2+i%3*76,y=88+row*54,order=trainingSelected.indexOf(p.id)+1;box(x,y,72,52,order?'#477352ee':'#163d43ee',8);image(`avatars/${p.art}-0.png`,x,y-3,40,40);text(p.nickname||manifest.pets[p.art].name,x+36,y+46,12,'#e0e3ca');text('Lv.'+p.level,x+51,y+22,12,order?'#ffedab':'#bad2cd')});if(!pets.length)text('暂无可出战伙伴',180,167,14,'#eed7ac');if(pets.length>9){drawSwitchArrow(false);drawSwitchArrow(true)}drawFooterText('进入历练')}
+ if(trainingMode===0){s.pool.slice(0,6).forEach((dex,i)=>{const p=manifest.pets.find(p=>p.nationalId===dex),x=80+i%3*76,y=99+Math.floor(i/3)*70;box(x-3,y-3,66,66,panel+'87',8);image(p.frames[0],x+6,y,48,48);text(p.name,x+30,y+58,12,'#e0e3ca')});drawFooterText('选择伙伴');drawPageArrows(trainingScene,trainingScenes.length)}
+ else if(trainingMode===1){const pets=evolutionDemo.state.active.map(id=>evolutionDemo.state.pets.find(p=>p.id===id)),n=Math.min(9,pets.length-trainingList*9);pets.slice(trainingList*9,trainingList*9+9).forEach((p,i)=>{const row=Math.floor(i/3),cols=Math.min(3,n-row*3),x=(360-cols*76+4)/2+i%3*76,y=88+row*54,order=trainingSelected.indexOf(p.id)+1;box(x,y,72,52,order?'#477352ee':'#163d43ee',8);image(`avatars/${p.art}-0.png`,x,y-3,40,40);text(p.nickname||manifest.pets[p.art].name,x+36,y+46,12,'#e0e3ca');text('Lv.'+p.level,x+51,y+22,12,order?'#ffedab':'#bad2cd')});if(!pets.length)text('暂无可出战伙伴',180,167,14,'#eed7ac');if(pets.length>9){drawPageArrows(trainingList,Math.ceil(pets.length/9))}drawFooterText('进入历练')}
  else{
   const time=motion.matches?1200:trainingAmbient,walkTime=motion.matches?0:trainingWalkTime;trainingSceneryDraw(time,false);
   const actors=h.party.map((p,i)=>({...trainingPosition(trainingScene,i,h.party.length,walkTime),p,i}));
@@ -984,7 +988,7 @@ function openPage(next,{reveal=true,holdHome=false}={}){
   hit('返回APP',158,288,44,44,()=>openPage('apps'));
   hit('切换排序：'+warehouseSortLabels[warehouseSort],208,288,44,44,()=>{warehouseSort=(warehouseSort+1)%warehouseSortLabels.length;warehousePage=0;openPage('warehouse');toast(warehouseSortLabels[warehouseSort])});
   pets.slice(warehousePage*warehousePageSize,warehousePage*warehousePageSize+warehousePageSize).forEach((p,i)=>hit((p.nickname||manifest.pets[p.art].name)+' Lv.'+p.level,warehouseCardX(i,Math.min(warehousePageSize,pets.length-warehousePage*warehousePageSize)),84+Math.floor(i/3)*68,72,66,()=>{individualFromWarehouse=true;individualId=p.id;openPage('individual')}));
-  if(pages>1)for(const [x,d]of [[18,-1],[298,1]])hit(d>0?'下一页仓库':'上一页仓库',x,158,44,44,()=>{warehousePage=(warehousePage+d+pages)%pages;openPage('warehouse')});
+  if(pages>1)for(const [x,d]of [[18,-1],[298,1]])if(pageCanMove(warehousePage,pages,d>0))hit(d>0?'下一页仓库':'上一页仓库',x,158,44,44,()=>{warehousePage=pageMove(warehousePage,pages,d>0);openPage('warehouse')});
  }else if(page==='individual'){
   const p=evolutionDemo.state.pets.find(p=>p.id===individualId),stored=p&&!evolutionDemo.state.active.includes(p.id);
   hit('返回',158,298,44,44,()=>openPage(individualFromWarehouse?'warehouse':'status'));const canStore=!stored&&individualFromWarehouse&&evolutionDemo.state.active.length>1;hit('命名',stored?76:canStore?108:116,260,stored?68:canStore?72:128,32,renamePreview);
@@ -1031,8 +1035,8 @@ function openPage(next,{reveal=true,holdHome=false}={}){
   if(page==='battle'){
    hit(gymInfo.city+gymInfo.type+'道馆',120,114,120,122,()=>openPage('gym'));
    if(!gymClearedPreview){const [x,y]=manifest.gyms.doorTeams.positions[gymCity];hit('推荐等级 '+gymRecommendedLevel(gymCity)+' · 守馆宝可梦',x,y,128,72,()=>openPage('gym'))}
-   hit('上一馆：'+gymCities[(gymCity+gymCities.length-1)%gymCities.length].city,18,158,44,44,()=>{gymCity=(gymCity+gymCities.length-1)%gymCities.length;openPage('battle')});
-   hit('下一馆：'+gymCities[(gymCity+1)%gymCities.length].city,298,158,44,44,()=>{gymCity=(gymCity+1)%gymCities.length;openPage('battle')});
+   if(pageCanMove(gymCity,gymCities.length,false))hit('上一馆：'+gymCities[gymCity-1].city,18,158,44,44,()=>{gymCity=pageMove(gymCity,gymCities.length,false);openPage('battle')});
+   if(pageCanMove(gymCity,gymCities.length,true))hit('下一馆：'+gymCities[gymCity+1].city,298,158,44,44,()=>{gymCity=pageMove(gymCity,gymCities.length,true);openPage('battle')});
    hit('进入'+gymInfo.city+'道馆',116,260,128,32,()=>openPage('gym'));
   }
   if(page==='gym')hit('开始战斗',116,260,128,32,()=>openPage('team'));
@@ -1044,24 +1048,24 @@ function openPage(next,{reveal=true,holdHome=false}={}){
  else {hit('返回'+(page==='shop'&&wildShopReturn?'野外收获':['apps','bag','shop','status'].includes(page)?'庭院':'APP'),158,298,44,44,()=>{if(page==='shop'&&wildShopReturn){wildShopReturn=false;openPage('wildcaught')}else openPage(['apps','bag','shop','status'].includes(page)?'home':'apps')});
  if(page==='apps'){
   appMenuPages[appPreviewPage].forEach((name,i)=>{const {x,y,size}=appMenuPosition(appPreviewPage,i);hit(appMenuLabels[name],x,y,size,size,()=>name==='legend'?showLegend('list'):openPage(name))});
-  for(const [name,x] of [['上一页APP',18],['下一页APP',298]])hit(name,x,158,44,44,()=>{appPreviewPage^=1;openPage('apps')});
+  for(const [name,x] of [['上一页APP',18],['下一页APP',298]])if(pageCanMove(appPreviewPage,appMenuPages.length,x===298))hit(name,x,158,44,44,()=>{appPreviewPage=pageMove(appPreviewPage,appMenuPages.length,x===298);openPage('apps')});
  }
  if(page==='scenes'){
-  hit('上一个场景',18,158,44,44,()=>{sceneMenu.move(-1);openPage('scenes')});
-  hit('下一个场景',298,158,44,44,()=>{sceneMenu.move(1);openPage('scenes')});
+  if(pageCanMove(sceneMenu.selected,manifest.scenes.length,false))hit('上一个场景',18,158,44,44,()=>{sceneMenu.move(-1);openPage('scenes')});
+  if(pageCanMove(sceneMenu.selected,manifest.scenes.length,true))hit('下一个场景',298,158,44,44,()=>{sceneMenu.move(1);openPage('scenes')});
   const sceneAction=hit(sceneMenu.state==='active'?'使用中':sceneMenu.state==='owned'?'使用场景':`需解锁${sceneMenu.required}种宠物`,88,264,184,28,()=>{const result=sceneMenu.apply();if(result==='not-ready'){toast(`需要解锁${sceneMenu.required}种宠物`);return}assignScene(sceneMenu.current);ambientStart=performance.now();openPage('home')});sceneAction.disabled=sceneMenu.state!=='owned';
  }
  if(page==='shop'||page==='bag'){
   const {entries,pages}=itemGrid();
   entries.forEach((x,i)=>{const {x:left,y,w,h}=itemCardPosition(i);const b=hit(x.lottery?'抽奖 · '+shop.drawPrice+'金币':(page==='shop'?'购买':'使用')+x.name,left,y,w,h,()=>{if(page==='shop'){if(x.lottery)startShopDraw();else buyShopItem(x.id)}else if(x.legend!==undefined){legendPreview.select(x.legend);showLegend('egg')}else detail({...x,type:'items',info:x.description||`${x.price}金币`})});b.disabled=!!shopSpin?.active});
-  if(page==='bag'&&pages>1)for(const [name,x,delta]of [['上一页道具',18,-1],['下一页道具',298,1]])hit(name,x,158,44,44,()=>{bagPage=(bagPage+pages+delta)%pages;openPage('bag')});
+  if(page==='bag'&&pages>1)for(const [name,x,delta]of [['上一页道具',18,-1],['下一页道具',298,1]])if(pageCanMove(bagPage,pages,delta>0))hit(name,x,158,44,44,()=>{bagPage=pageMove(bagPage,pages,delta>0);openPage('bag')});
  }
- if(page==='pokedex'&&manifest.pets.length>10){const pages=Math.ceil(manifest.pets.length/10);hit('上一页宠物',18,158,44,44,()=>{petDexPage=(petDexPage+pages-1)%pages;draw()});hit('下一页宠物',298,158,44,44,()=>{petDexPage=(petDexPage+1)%pages;draw()})}
+ if(page==='pokedex'&&manifest.pets.length>10){const pages=Math.ceil(manifest.pets.length/10);if(pageCanMove(petDexPage,pages,false))hit('上一页宠物',18,158,44,44,()=>{petDexPage=pageMove(petDexPage,pages,false);openPage('pokedex')});if(pageCanMove(petDexPage,pages,true))hit('下一页宠物',298,158,44,44,()=>{petDexPage=pageMove(petDexPage,pages,true);openPage('pokedex')})}
  if(page==='collection'){
  ['全部','普通','精良','稀有','史诗','传说','特殊'].forEach((name,i)=>hit(name+'收藏',74+i*31,81,28,24,()=>{collectionQuality=i?i-1:6;dexPage=0;openPage('collection');render()}));
  const list=collectionList(),pages=Math.ceil(list.length/64);dexPage%=pages;
  list.slice(dexPage*64,dexPage*64+64).forEach((x,i)=>hit(x.name,80+i%8*25,111+Math.floor(i/8)*22,23,21,()=>detail({...x,type:'collection',info:collectionInfo(x)})));
- if(pages>1){hit('上一页收藏',18,158,44,44,()=>{dexPage=(dexPage+pages-1)%pages;openPage('collection')});hit('下一页收藏',298,158,44,44,()=>{dexPage=(dexPage+1)%pages;openPage('collection')})}
+ if(pages>1){if(pageCanMove(dexPage,pages,false))hit('上一页收藏',18,158,44,44,()=>{dexPage=pageMove(dexPage,pages,false);openPage('collection')});if(pageCanMove(dexPage,pages,true))hit('下一页收藏',298,158,44,44,()=>{dexPage=pageMove(dexPage,pages,true);openPage('collection')})}
  } }
 
  draw();
@@ -1078,7 +1082,7 @@ for(const b of document.querySelectorAll('[data-home-action]'))b.onclick=()=>{
 };
 document.querySelector('#demo-pets').onclick=()=>{previewIndividuals=[];previewPets=[0,1,2,3];openPage('home')};
 function assignScene(n){if(n!==scene){for(const m of homeOrigins){if(!m)continue;const p=groundProject(n,m.x,m.y);Object.assign(m,{x:p.x,y:p.y,ox:p.x,oy:p.y,start:homeElapsed-(n===12?lakeNearestPhase(p.x,p.y):0),interacting:false})}homeBehavior.clear();previewDrop=null}scene=n;}
-function setScene(n){assignScene((n+manifest.scenes.length)%manifest.scenes.length);ambientStart=performance.now();openPage(page==='animation'?'animation':'home')}
+function setScene(n){assignScene(Math.max(0,Math.min(n,manifest.scenes.length-1)));ambientStart=performance.now();openPage(page==='animation'?'animation':'home')}
 document.querySelector('#scene-effect-play').onclick=()=>{
  ambientPreview=!ambientPreview;ambientStart=performance.now();
  openPage(page==='animation'?'animation':'home');

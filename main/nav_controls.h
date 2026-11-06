@@ -1,4 +1,5 @@
 #pragma once
+#include "pagination.h"
 #include "lvgl.h"
 #include <stdint.h>
 LV_FONT_DECLARE(pp_font_14);
