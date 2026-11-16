@@ -1,5 +1,11 @@
 # Pokémon Plus
 
+## 界面过渡动画（开发更新）
+
+APP 九宫格逐个上滑淡入，菜单、列表和详情分层入场，翻页跟随左右方向；赠礼与野生相遇面板轻滑出现。边缘按钮遵守圆屏安全区，刷新数据不重播，快速切页和熄屏清理动画。电脑预览与 ESP32 共用实现。[动画与验证](docs/UI-TRANSITIONS.md)。
+
+![APP 逐格入场](docs/screenshots/ui-entrance.gif)
+
 > 发布包仅保留最近两次，见[发布目录](dist/README.md)。旧版历史记录中的动画模板及安装包下载已清理，原始素材保留在 assets。
 
 ESP32-S3-Touch-LCD-1.85B 圆屏电子宠物，ESP-IDF 5.5.3 + LVGL 9.5.0。

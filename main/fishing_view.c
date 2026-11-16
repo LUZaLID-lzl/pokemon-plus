@@ -1,4 +1,5 @@
 #include "fishing_view.h"
+#include "ui_transition.h"
 #include "nav_controls.h"
 #include "image_assets.h"
 #include "pet_animation.h"
@@ -165,6 +166,7 @@ static void detail(void){
 static void show(unsigned mode){
   view.mode=mode;pause_sync();lv_obj_clean(view.root);view.last_tick=lv_tick_get();
   if(mode==0){pond();update();}else if(mode<3)pages();else detail();
+  if(view.screen_on)pp_transition_tree(view.root,0,mode==1 || mode==2);
 }
 static void tick(lv_timer_t *timer){(void)timer;update();}
 static void deleted(lv_event_t *e){if(lv_event_get_target(e)!=view.root)return;if(view.timer)lv_timer_delete(view.timer);view.timer=NULL;view.root=NULL;}

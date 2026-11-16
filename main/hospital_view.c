@@ -1,4 +1,5 @@
 #include "hospital_view.h"
+#include "ui_transition.h"
 #include "nav_controls.h"
 #include "image_assets.h"
 #include "pet_animation.h"
@@ -108,7 +109,7 @@ static lv_obj_t *control(const char *s,int x,int y,int w,int h,unsigned cmd) {
   lv_obj_t *l=lv_label_create(b);lv_label_set_text(l,s);pp_footer_text_style(b);
   lv_obj_add_event_cb(b,action,LV_EVENT_CLICKED,(void *)(uintptr_t)cmd);return b;
 }
-static void show(void) {
+static void show_content(void) {
   lv_obj_clean(view.content);view.status=view.drop=view.basket=view.message=NULL;view.shown=view.round.phase;
   view.patient_count=0;view.monitor=NULL;memset(view.patient_source,0,sizeof(view.patient_source));view.scene_frame=UINT32_MAX;
   caption("宠物医院",38,200,&pp_font_18,0xf4eed9);
@@ -143,6 +144,10 @@ static void show(void) {
     }
   }
   lv_obj_t *back=control("",158,298,44,44,1);pp_footer_back(back);
+}
+static void show(void) {
+  show_content();
+  if(view.on && view.round.phase!=PP_HOSPITAL_PLAY)pp_transition_tree(view.content,0,false);
 }
 static void tick(lv_timer_t *timer) {
   (void)timer;uint32_t now=lv_tick_get(),delta=now-view.last;view.last=now;

@@ -1,6 +1,7 @@
 #include "shop_reel.h"
 #include "warehouse_sort.h"
 #include "game_ui.h"
+#include "ui_transition.h"
 #include "nav_controls.h"
 #include "battle_view.h"
 #include "intro_view.h"
@@ -40,6 +41,7 @@ LV_FONT_DECLARE(pp_font_nav_14);
 LV_FONT_DECLARE(pp_clock_38);
 LV_FONT_DECLARE(pp_clock_36);
 static pp_game *g;
+static lv_timer_t *motion_timer;
 static pp_battery_reading battery_reading={.percent=-1};
 static uint32_t battery_charge_elapsed, battery_charge_tick;
 static int battery_shown_width=-1;
@@ -1609,6 +1611,7 @@ static void gift_overlay_tick(void) {
   rim=wild_shape(ball,4,4,276,276,0xfbe4c6,LV_RADIUS_CIRCLE);
   lv_obj_set_style_bg_opa(rim,0,0);lv_obj_set_style_border_width(rim,1,0);
   lv_obj_set_style_border_color(rim,color(0xfbe4c6),0);lv_obj_set_style_border_opa(rim,120,0);
+  if(ui_screen_on)pp_transition_object(ball);
 }
 static void wild_fighter_update(void) {
   if(!wild_fighter)return;
@@ -1711,6 +1714,7 @@ static void wild_overlay_tick(void) {
     lv_obj_set_style_bg_opa(inner_rim,0,0);lv_obj_set_style_border_width(inner_rim,1,0);
     lv_obj_set_style_border_color(inner_rim,color(0xf8dfb6),0);lv_obj_set_style_border_opa(inner_rim,145,0);
     pp_footer_text_style(flee);pp_footer_text_style(fight);
+    if(ui_screen_on)pp_transition_object(ball);
   }
   if(pending)wild_fighter_update();
 
@@ -1762,8 +1766,9 @@ void pp_ui_refresh(void) {
 }
 static void animate(lv_timer_t *t) {
   (void)t;
+  if(ui_screen_on)pp_transition_tick();
   frame_count++;shop_reel_tick();
-  lv_timer_set_period(t, (current == 0 || current == 22 || current == 23 || current==30 || (current==3 && shop_reel.active) || (current==5 && travel_layout)) ? 33 : PP_FRAME_MS);
+  lv_timer_set_period(t, (pp_transition_active() || current>=31 || current == 0 || current == 22 || current == 23 || current==30 || (current==3 && shop_reel.active) || (current==5 && travel_layout)) ? 33 : PP_FRAME_MS);
   if (current == 22) { pp_intro_view_tick(); return; }
   if (evolution) {
     if(ui_screen_on)evolution_tick();
@@ -2394,6 +2399,16 @@ static void pet_identity_card(lv_obj_t *parent,unsigned art,const char *pet_name
   pp_pet_type_badges_create(identity,art,80,68);
 }
 
+/* Changes in navigation replay an entrance; data-only refreshes stay still. */
+static struct {unsigned page,index,section,scene;bool valid;} entrance;
+static unsigned entrance_index(unsigned page) {
+  switch(page) {
+    case 1:return app_page;case 2:return bag_page;case 8:return dex_page;
+    case 9:return scene_page;case 11:return settings_section;case 15:return petdex_page;
+    case 16:return reserve_page;case 17:case 18:case 19:return gym_selected;
+    case 24:case 25:return legend_selected;default:return 0;
+  }
+}
 void pp_ui_open(unsigned page) {
   if(shop_reel.active && page!=3)return;
   if (page == 7) page=1;
@@ -2422,6 +2437,14 @@ void pp_ui_open(unsigned page) {
   if(page==21 && g->gym.mode)gym_selected=g->gym.mode-1;
   if(page==9 && current!=9)scene_page=g->scene;
   if(page==2 && current!=2)bag_page=0;
+  unsigned entrance_pos=entrance_index(page);
+  unsigned entrance_section=page==8?collection_quality:page==16?warehouse_sort_mode:0;
+  bool entering=!entrance.valid || entrance.page!=page || entrance.index!=entrance_pos ||
+    entrance.section!=entrance_section || (page==0 && entrance.scene!=g->scene);
+  int entrance_direction=entrance.valid && entrance.page==page && entrance.section==entrance_section && entrance.index!=entrance_pos
+    ?(entrance_pos>entrance.index?1:-1):0;
+  entrance=(typeof(entrance)){page,entrance_pos,entrance_section,g->scene,true};
+  pp_transition_finish();
   unsigned previous_page=current;uint32_t real_now=lv_tick_get();
   if(previous_page==0 && page!=0){home_left_at=real_now;home_away=true;pp_home_behavior_clear(&home_behavior);}
   if(home_conflict.active)home_conflict_release(home_time);
@@ -3244,6 +3267,9 @@ void pp_ui_open(unsigned page) {
   if(page==0){update_home();wild_overlay_tick();gift_overlay_tick();}
   /* A page replacement must also repaint uncovered background and the dock.
    * Dirty rectangles from deleted children alone can leave old panel pixels. */
+  if(entering && ui_screen_on && page!=22 && page!=23 && page!=30 &&
+     !(page==6 && battle_layout) && page<31)pp_transition_tree(screen,entrance_direction,page==1);
+  if(motion_timer && pp_transition_active()){lv_timer_set_period(motion_timer,33);lv_timer_ready(motion_timer);}
   lv_obj_invalidate(screen);
 }
 void pp_ui_clock(const char *s) {
@@ -3495,6 +3521,7 @@ void pp_ui_bind_input(lv_indev_t *input) {
   if(input)lv_indev_set_long_press_time(input,1000);
 }
 void pp_ui_create(pp_game *game) {
+  pp_transition_finish();entrance.valid=false;
   warehouse_sort_mode=PP_WAREHOUSE_DEFAULT;
   home_time=0;home_initialized=false;drop_was_active=false;
   memset(talk_cursors,0,sizeof(talk_cursors));memset(ambient_talk_seq,0,sizeof(ambient_talk_seq));talk_text[0]=0;talk_until=0;talk_icon=-1;talk_care=false;
@@ -3523,7 +3550,7 @@ void pp_ui_create(pp_game *game) {
   lv_obj_set_style_bg_opa(bottom, LV_OPA_COVER, 0);
   starter_mode = pp_needs_starter(game);
   pp_ui_open(starter_mode ? 13 : 0);
-  lv_timer_create(animate, PP_FRAME_MS, NULL);
+  motion_timer=lv_timer_create(animate, PP_FRAME_MS, NULL);
   lv_timer_create(battle_timer, PP_BATTLE_VIEW_FRAME_MS, NULL);
 }
 
@@ -3534,6 +3561,7 @@ void pp_ui_screen(bool on) {
   travel_motion.last=lv_tick_get();
   battery_charge_tick=lv_tick_get();shop_reel.tick=battery_charge_tick;
   if(ui_screen_on && !on){
+    pp_transition_finish();
     if(home_conflict.active)home_conflict_release(home_time);
     pp_home_conflict_pause(&home_conflict,home_time);
   }

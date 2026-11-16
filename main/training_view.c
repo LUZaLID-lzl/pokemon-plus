@@ -1,4 +1,5 @@
 #include "training_view.h"
+#include "ui_transition.h"
 #include "game_ui.h"
 #include "battle_view.h"
 #include "nav_controls.h"
@@ -180,7 +181,7 @@ static void result_show(void){
  }
  control("再次历练",116,260,128,32,5);view.back=control("",158,298,44,44,1);pp_footer_back(view.back);
 }
-static void show(void){
+static void show_content(void){
  pp_battle_view_close();lv_obj_clean(view.content);memset(view.pets,0,sizeof(view.pets));memset(view.source,0,sizeof(view.source));view.status=view.found=NULL;memset(view.scenery,0,sizeof(view.scenery));
  const pp_training_scene *s=&pp_training_scenes[view.scene];char path[320],text[128];snprintf(path,sizeof(path),"%s/training/%u.bin",view.assets,view.scene);if(view.mode<2||view.mode==4)pp_scene_view_pixel_blurred_set(view.background,path,2,0,0);else pp_scene_view_panorama_set(view.background,path,view.walk_ms);
  if(view.mode==4){result_show();return;}
@@ -250,6 +251,14 @@ static void show(void){
  }
  if(view.mode<2)for(unsigned side=0;side<2;side++)if(pp_page_can_move(view.mode?view.list:view.scene,view.mode?(view.game->count+8)/9:PP_TRAINING_SCENES,side)){lv_obj_t *b=control("",side?298:18,158,44,44,side?4:3);pp_nav_apply(b,side);}
  view.back=control("",158,298,44,44,1);pp_footer_back(view.back);if(view.mode==2)exit_control();
+}
+static void show(void){
+ static unsigned mode=999,scene=999,list=999;
+ bool entering=mode!=view.mode || scene!=view.scene || list!=view.list || !lv_obj_get_child_count(view.content);
+ int direction=mode==view.mode && scene!=view.scene?(view.scene>scene?1:-1):0;
+ mode=view.mode;scene=view.scene;list=view.list;
+ show_content();
+ if(entering && view.on && view.mode!=2 && view.mode!=3)pp_transition_tree(view.content,direction,view.mode==1);
 }
 static void tick(lv_timer_t *timer){
  (void)timer;view.last=lv_tick_get();if(!view.on)return;

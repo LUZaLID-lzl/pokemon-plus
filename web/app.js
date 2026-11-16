@@ -1,3 +1,4 @@
+import {createUITransitions} from './ui-transitions.mjs?v=entrance1';
 import {sortWarehouse,warehouseSortLabels} from './warehouse-sort.mjs?v=warehousesort2';
 import {drawBattleTypes,drawTypeIcon,battleArtTypes,battleTypeNames} from './battle-types.mjs?v=petinfotypes1';
 import {shop,shopEnabled,shopReelView,shopReelAdvance} from './shop.mjs?v=shopreel2';
@@ -86,6 +87,8 @@ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const stage=document.querySelector('.device');
 const shot=document.querySelector('#device-shot');
 const hotspots=document.querySelector('#device-hotspots');
+const uiTransitions=createUITransitions({canvas,shot,stage,motion,background:load(manifest.menuBackground.image)});
+let entranceKey='';
 const pageNames={training:'历练',hospital:'宠物医院',fishing:'像素钓鱼',warehouse:'宠物仓库',individual:'个体信息',gift:'发现藏品',legend:'神兽挑战',intro:'草地初遇',animation:'宠物动作模板',home:'庭院',wildalert:'野生相遇',wild:'野生相遇',wildfight:'野外对战',wildcaught:'对战获胜',wildcapture:'捕捉动画',wildsuccess:'捕捉成功',wildduplicate:'重复捕捉',wildlost:'伙伴逃走',apps:'APP',bag:'BAG',shop:'SHOP',status:'宠物信息',travel:'旅行',battle:'尼比市',gym:'尼比道馆',team:'出战编队',gymfight:'道馆战斗',gymwin:'挑战收获',badges:'徽章展馆',collection:'收藏品',scenes:'换场景',tarot:'每日塔罗',settings:'设置',starter:'选择伙伴',steps:'计步器',pokedex:'宠物图鉴'};
 let gymCity=0;
 function gymRecommendedLevel(index){const key=['pewter','cerulean','vermilion','celadon','fuchsia','saffron','cinnabar','viridian'][index];return Math.max(...manifest.gyms[key].enemies.map(p=>p.level))}
@@ -1069,6 +1072,13 @@ function openPage(next,{reveal=true,holdHome=false}={}){
  } }
 
  draw();
+ const key=[page,page==='apps'?appPreviewPage:page==='warehouse'?warehousePage:page==='pokedex'?petDexPage:page==='bag'?bagPage:page==='collection'?dexPage:page==='scenes'?sceneMenu.selected:page==='settings'?settingsSection:page==='home'?scene:gymCity,page==='collection'?collectionQuality:'',page==='warehouse'?warehouseSort:'',page==='travel'?travelPreviewStage:'',page==='legend'?legendPreview.phase:''].join(':');
+ if(key!==entranceKey){
+  const previous=entranceKey.split(':'),direction=previous[0]===page&&Number(previous[1])!==Number(key.split(':')[1])?(Number(key.split(':')[1])>Number(previous[1])?1:-1):0;
+  entranceKey=key;
+  if(!['animation','intro','wildcapture','wildfight','gymfight'].includes(page))uiTransitions.start({direction,cards:page==='apps'?appMenuPages[appPreviewPage].map((_,i)=>appMenuPosition(appPreviewPage,i)):[]});
+  else uiTransitions.finish();
+ }else uiTransitions.finish();
  if(!wildCounter.hidden)placeWildCountdown();
 }
 setInterval(()=>{

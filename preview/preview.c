@@ -3,6 +3,7 @@
 #include "item_drop.h"
 #include "shop_reel.h"
 #include "game_ui.h"
+#include "ui_transition.h"
 #include "home_behavior.h"
 #include "home_navigation.h"
 #include "scene_layout.h"
@@ -522,6 +523,7 @@ static void wild_fixture(const char *phase) {
   assert(pp_valid(&game));
 }
 #include "pagination_smoke.h"
+#include "transition_smoke.h"
 int main(int argc, char **argv) {
   bool conflict_smoke=false,conflict_preview=false;
   bool achievements_smoke=false, pat_smoke=false, interaction_smoke=false;
@@ -552,7 +554,7 @@ int main(int argc, char **argv) {
   bool scene_set=false,settings_smoke=false,scene_damage=false;
   unsigned display_flags=PP_UI_DISPLAY_DEFAULT;
   int battery_percent=72;bool battery_charging=false;
-  bool pagination_smoke=false;
+  bool pagination_smoke=false,transition_smoke=false;
   bool demo = false, smoke = false, ambient_smoke = false, story_smoke = false, evolution_smoke = false, travel_smoke = false;
   for (int i = 1; i < argc; i++) {
     size_t length=strlen(argv[i]);
@@ -624,6 +626,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--notice") && i+1<argc)
       notice_text=argv[++i];
     else if(!strcmp(argv[i],"--menu-smoke"))menu_smoke=true;
+    else if(!strcmp(argv[i],"--transition-smoke"))menu_smoke=transition_smoke=true;
     else if(!strcmp(argv[i],"--pagination-smoke"))menu_smoke=pagination_smoke=true;
     else if(!strcmp(argv[i],"--battle-types-smoke"))battle_types_smoke=true;
     else if(!strcmp(argv[i],"--immunity-smoke"))immunity_smoke=true;
@@ -2093,6 +2096,7 @@ int main(int argc, char **argv) {
     }
     lv_indev_delete(in);
   }
+  if(transition_smoke){transition_smoke_run(frames_dir);return 0;}
   if(pagination_smoke){pagination_smoke_run(frames_dir);return 0;}
   if(menu_smoke){
     lv_indev_t *in=lv_indev_create();lv_indev_set_type(in,LV_INDEV_TYPE_POINTER);lv_indev_set_read_cb(in,pointer);pump(100);
