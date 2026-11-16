@@ -1,6 +1,6 @@
 # 界面过渡动画
 
-本次为源码开发更新，正式发布包及设备仍沿用 v0.34.22。共用 LVGL 实现见 `main/ui_transition.c`，无需新图片、帧缓冲或动画定时器。
+本功能已随 v0.34.23 发布并按用户授权刷入设备；保留原版图标和商店物品。共用 LVGL 实现见 `main/ui_transition.c`，无需新图片、帧缓冲或动画定时器。
 
 ## 表现
 
@@ -36,3 +36,10 @@ Tabbit返回 `BROWSER_RUNTIME_UNAVAILABLE`，因此没有声明真实浏览器�
 ## 重建
 
 先运行 `cmake --build preview/build -j 8`，再运行 `python3 tools/capture_ui_transitions.py` 可重导24帧动图与时序图。编译和运行记录在 `build/ui-transitions`。
+
+## v0.34.23 发布与设备
+
+- 按用户要求撤回图标／商店物品重绘后，发布并刷入原版美术＋共享过渡动画。APP逐格上滑淡入、菜单分层入场、方向翻页与场景／面板过渡保留；应用和PPASSET3同版0.34.23，16083图载荷与22逐字节一致，存档v17保持。
+- ESP-IDF5.5.3真实编译及应用校验、逐资源回读／分区／NVS／SHA256／ZIP、原生动画与Web动画／菜单、ESP资源加载分支验证通过；应用1430864字节，分区余142000字节。保留已验证22原包，dist仅23／22；沿用已记录SDK依赖恢复配置，不称为干净SDK构建。
+- 设备44:bd:8d:78:13:e8完整16MiB备份与设备摘要一致，目录backup/2026-11-16_15-54-47_v03423-flash。只写0x10000应用和0x190000资源；写后全片摘要、应用逐字节回读及资源版本通过，首启前NVS／PHY与原引导／分区表保持。两次启动正常：Loaded v17 warehouse: 66 pets；Save ready: v17 pets=5 coins=69 total_steps=20099。
+- USB校时／RTC写后校验和无TIME重启恢复通过，重启时差约0.867秒；IMU ready，观察期I2C／LCD错误0，保留既有GPIO ISR提示。串口已释放、原USB校时守护恢复。未作实体屏幕目视／触控或实测帧率验收；证据build/ui-transitions-v03423-device-flash-checks.json。首轮额外引导镜像同一性断言在写入前停止；核实设备一直保留原引导后按原分区策略继续，并通过最终保持校验。
