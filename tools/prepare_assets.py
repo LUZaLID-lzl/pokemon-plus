@@ -18,6 +18,7 @@ from hatch_boost_art import build_icon as build_hatch_boost_icon
 from capture_ball_art import build_icon as build_capture_ball_icon
 from tree_essence_art import build_icon as build_tree_essence_icon, ITEM as TREE_ESSENCE_ITEM
 from shop_art import export_shop
+from app_icon_art import export_app_icons, patch_manifest as patch_app_icon_manifest
 from gym_icon_art import build_icon as build_gym_icon
 from menu_icon_art import build_icon as build_menu_icon
 from menu_icon_art import ICON_REVISIONS
@@ -150,6 +151,7 @@ export(build_capture_ball_icon(ROOT).resize((24,24),Image.Resampling.NEAREST),'i
 export(build_tree_essence_icon(ROOT),'items','tree-essence',True,indexed=True)
 export(build_tree_essence_icon(ROOT).resize((24,24),Image.Resampling.NEAREST),'items','tree-essence-small',True,indexed=True)
 export_shop(export, ROOT)
+export_app_icons(export, ROOT)
 export(build_menu_background(ROOT),'ui','menu-bg',indexed=True)
 export(build_gym_icon(ROOT),'hud','gym',True,indexed=True)
 for kind in ('warehouse','scene'):
@@ -256,6 +258,7 @@ manifest['fishing']=export_fishing(export)
 manifest['hospital']=export_hospital(export)
 manifest['training']=export_training(export)
 patch_training_manifest(manifest)
+patch_app_icon_manifest(manifest)
 manifest['gyms']['cerulean']={'leader': '小霞', 'city': '华蓝市', 'type': '水', 'badge': '蓝色徽章', 'requiresBadge': 0, 'qualityRates': [65, 28, 7]}
 manifest['gyms']['vermilion']={'leader': '马志士', 'city': '枯叶市', 'type': '电', 'badge': '橙色徽章', 'requiresBadge': 1, 'qualityRates': [55, 35, 10]}
 manifest['gyms']['celadon']={'leader': '莉佳', 'city': '玉虹市', 'type': '草', 'badge': '彩虹徽章', 'requiresBadge': 2, 'qualityRates': [45, 40, 15]}

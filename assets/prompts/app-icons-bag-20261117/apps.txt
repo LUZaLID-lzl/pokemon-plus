@@ -1,0 +1,24 @@
+Use case: style-transfer. Create a NEW cohesive 14-icon APP inventory sprite sheet for a small pixel-art pet game, matching the exact rendering family of the attached reference. The reference contains the game's actual backpack item sprites: red berry cluster, ivory soap with blue bubbles, round cork potion, shiny yellow ball, cookie, cream egg with green patches. Copy their CHUNKY, SATURATED, SHINY inventory-item pixel style, WARM DARK BROWN OUTLINES, stepped bright cream glints, warmly shaded lower-right sides, crisp square-pixel edges, plump tangible volume, charming 16-bit game polish. Do not copy their subjects.
+The user rejected both minimalist flat UI symbols and our earlier simplified muted hand-drawn pixel set. These new items need the rich, luminous material treatment and visual density of the backpack items. Warm gold, red wood, cream, emerald, sky-blue glass, violet; each material has deliberate light/mid/shadow pixel clusters. Use a 32x32 logical pixel sprite per cell enlarged at integer scale. Complete substantial outlined silhouette about28x28 logical pixels. Each item needs a clear silhouette and meaningful readable details at 32px, with a strong top-left gleam and small darker lower-right face. Not tiny thin line symbols, not abstract symbols, not modern app icons, not detailed realistic paintings, not soft antialiasing, not smooth vector art, not 3D render. No circular container badges, no background tiles, no frames around the icon except the actual picture frame and tarot-card object. No letters, numbers, labels, watermarks or decorations between cells.
+Exactly one square FOUR BY FOUR evenly spaced sprite sheet, generous empty gutters, centered complete separate objects. The first14 cells contain these objects in exact row-major order, final2 cells empty. Actual transparent background preferred; if background color is necessary use a perfectly uniform pure magenta, with no magenta/pink contamination inside any object. No ground shadows outside objects. Preserve each outline and all parts, no cropping.
+ROW1:
+1 travel: a small turquoise/blue world globe with bright green continents on a shiny golden stand, slight three-quarter tilt; chunky and simple, like a collectible travel item.
+2 training: two short shiny steel swords crossed behind a compact gold-and-emerald shield; bold thick blades and warm brown grips, each shape readable, no scenery.
+3 gym: miniature cream stone dojo building with red pitched roof, teal arched door, two chunky cream pillars and a tiny gold crest; front three-quarter view with visible right side.
+4 warehouse: plump red-brown wooden treasure chest with thick shining GOLD bands and a square gold keyhole lock, visible curved lid and right face. Match the reference inventory item's volume.
+ROW2:
+5 scenery: a thick small GOLDEN WOOD picture frame holding turquoise sky, a bright sun and two emerald green hills; complete chunky frame at three-quarter angle, no separate backdrop.
+6 fishing: a sturdy golden-brown fishing rod with a blue reel and a visibly thick hanging navy line ending in a red-and-cream float and little hook; all parts arranged compactly inside the square, not a long hairline pole.
+7 steps: a pair of chunky GOLDEN BROWN hiking boots, one behind the other, cream laces and dark brown soles; rounded, substantial boots, not footprints.
+8 tarot: a thick pink-red tarot card, ornate but readable gold corner border and one large cream-gold four-point star, visible dark right-hand card thickness; evoke the cozy backpack inventory style.
+ROW3:
+9 hospital: a plump cream-white medical satchel with a golden clasp, large simple red cross, small brown handle and softly shaded warm-grey right side; strong clear silhouette.
+10 badges: a collectible faceted golden eight-point medal with a tiny emerald center, cream glints and short turquoise ribbon tails; compact inventory reward item.
+11 legendary: a cute purple dragon head facing left, one pale gold horn, amber eye, plump cheek and a few dark purple ridge pixels, strong instantly recognizable creature-head silhouette, no body, no circle.
+12 settings: a thick shining GOLD cogwheel, dark brown central opening, bright cream upper-left glints, amber right/lower face; a tangible inventory gear matching the yellow reference toy and cookie highlights.
+ROW4:
+13 pokedex: a RED handheld encyclopedia gadget with chunky cream screen, large glossy blue lens at upper left, small gold buttons, visible dark red right edge; simple and substantial.
+14 collection: a large faceted emerald/turquoise gem in a little golden stand, pale mint top facets and deep teal bottom facets; a collectible treasure with tangible volume.
+15 EMPTY.
+16 EMPTY.
+All14 should belong next to the attached actual backpack items, with the same warm outline, juicy bright colors and pixel-cluster highlights. Keep rich volume without visual noise. This is a production sprite sheet, not a presentation mockup.

@@ -287,6 +287,8 @@ static char asset_root[240] = "S:/assets",
 static const void *paths[PP_ART_COUNT][PP_FRAME_COUNT];
 static char menu_background_path[320];
 static const void *shop_item_sources[PP_SHOP_ITEMS], *shop_lottery_source, *shop_coin_source;
+static const char *const app_icon_keys[]={"travel","training","battle","warehouse","scenes","fishing","steps","tarot","hospital","badges","legend","settings","pokedex","collection"};
+static const void *app_icon_sources[14];
 static char fishing_icon_path[320],hospital_icon_path[320];
 static const void *travel_sources[PP_TRAVEL_DESTINATIONS];
 static const void *nest_front_sources[PP_SCENES];
@@ -595,6 +597,10 @@ static void egg_notice(lv_event_t *e) {
 }
 void pp_ui_assets(const char *root) {
   snprintf(asset_root, sizeof(asset_root), "%s", root);
+  for(unsigned i=0;i<14;i++) {
+    char path[320];snprintf(path,sizeof(path),"%s/app-icons/%s.bin",root,app_icon_keys[i]);
+    app_icon_sources[i]=pp_image_descriptor(path);if(!app_icon_sources[i])abort();
+  }
   for(unsigned i=0;i<6;i++){char path[320];snprintf(path,sizeof(path),"%s/training/%u.bin",root,i);pp_image_preload(path);}
   snprintf(hospital_icon_path,sizeof(hospital_icon_path),"%s/hospital/icon.bin",root);pp_image_preload(hospital_icon_path);
   {char path[320];snprintf(path,sizeof(path),"%s/hospital/room.bin",root);pp_image_preload(path);
@@ -2261,7 +2267,6 @@ static void app_menu_view(void) {
   text(subtitle,"");
   const char *names[]={"旅行","历练","道馆","仓库","场景","钓鱼","计步器","塔罗牌","宠物医院","徽章","神兽","设置","宠物图鉴","收藏品"};
   const int pages[]={5,33,6,16,9,31,14,10,32,20,24,11,15,8};
-  const unsigned ids[]={8,9,9,5,11,0,8,12,10,10,10,13,10,10};
   const unsigned accents[]={0x81cec0,0x9edbbf,0xe9bd85,0xa8d8c5,0x8dd3bd,0x8bd6d8,0x91d4be,0xe9b6c7,0x9fdbc1,0xe8d7a2,0xc8b5ed,0x9cbce6,0xa4c5e8,0xf0ce89};
   const unsigned fills[]={0x244c48,0x284d43,0x493d30,0x284d43,0x244b48,0x25525c,0x284b43,0x4a3547,0x28534b,0x474435,0x3c3554,0x2b4055,0x2a4152,0x493f31};
   for(unsigned i=app_page*9;i<14 && i<app_page*9+9;i++) {
@@ -2274,8 +2279,8 @@ static void app_menu_view(void) {
     lv_obj_set_style_border_opa(tile,180,LV_STATE_PRESSED);
     lv_obj_t *gleam=legend_shape(tile,18,1,28,1,accents[i],0);lv_obj_set_style_bg_opa(gleam,80,0);
     lv_obj_t *im=lv_image_create(tile);
-    pp_image_set_src(im,pages[i]==33?training_icon_path:pages[i]==32?hospital_icon_path:pages[i]==31?fishing_icon_path:pages[i]==6?gym_icon_path:pages[i]==16?warehouse_icon_path:pages[i]==9?scene_icon_path:pages[i]==14?step_icon_path:pages[i]==15?pokedex_icon_path:pages[i]==20?gym_paths[3]:pages[i]==24?avatar_paths[pp_pokedex[pp_legend_dex(3)].art]:icon_paths[ids[i]]);
-    lv_obj_align(im,LV_ALIGN_TOP_MID,0,pages[i]==24?3:7);lv_obj_remove_flag(im,LV_OBJ_FLAG_CLICKABLE);
+    pp_image_set_src(im,app_icon_sources[i]);
+    lv_obj_align(im,LV_ALIGN_TOP_MID,0,7);lv_obj_remove_flag(im,LV_OBJ_FLAG_CLICKABLE);
     lv_obj_t *l=label(tile,names[i],0,46,64,0xe5e9e2);lv_obj_set_style_text_font(l,&pp_font_12,0);
     if(pages[i]==24 && !pp_legend_unlocked(g))legend_lock(tile,49,5,0xa6a0b8);
   }

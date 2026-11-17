@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-17",
+  "style": "backpack-items-20261117",
+  "service": "MobiIoT",
+  "serviceBaseUrl": "http://172.16.104.163:8317/v1",
+  "model": "gpt-image-2.6",
+  "attempts": 1,
+  "source": "source/app-icons-bag-20261117/apps.png",
+  "sourceSha256": "66119432f11c98c871adfad4e2f92d0b734d1fe1be0b47180b4b8e0af0eae442",
+  "reference": "reference/app-icons-bag-style-20261117.png",
+  "prompt": "prompts/app-icons-bag-20261117/apps.txt",
+  "recipe": {
+    "alphaThreshold": 200,
+    "canvas": [
+      32,
+      32
+    ],
+    "maxSilhouette": [
+      29,
+      29
+    ],
+    "paletteColors": 15,
+    "resampling": "nearest",
+    "runtimeScaling": false
+  },
+  "outputs": [
+    {
+      "path": "app-icons/travel.png",
+      "bytes": 916,
+      "sha256": "b15ffecff5ac448dae23ce90bcb8550e0021bbcc2f71f025cfc4a3d8c8b41fdb"
+    },
+    {
+      "path": "app-icons/travel.bin",
+      "bytes": 588,
+      "sha256": "cf07d82d2af24f91285260092dc78fc75f9c02efd566a68578e5b74589ddc3d0"
+    },
+    {
+      "path": "app-icons/training.png",
+      "bytes": 1056,
+      "sha256": "95c05ab0813fd7edb3f35c8277da78eae4af4665dca6ed7b9182fdbbba957422"
+    },
+    {
+      "path": "app-icons/training.bin",
+      "bytes": 588,
+      "sha256": "21d1a8ad1048f952ee86ddf52533d0177eebb811e28c8e74babaff0d902f63b8"
+    },
+    {
+      "path": "app-icons/battle.png",
+      "bytes": 993,
+      "sha256": "fa9ebe4d04e5450658286379e9951785928fab2fe2304e3838e66570fb2606c1"
+    },
+    {
+      "path": "app-icons/battle.bin",
+      "bytes": 588,
+      "sha256": "6beb81d198a16150df9a14a2d503b909f73f2752198d42a4143cceffcf29e2fc"
+    },
+    {
+      "path": "app-icons/warehouse.png",
+      "bytes": 1113,
+      "sha256": "1658aa0df3a5bc42f25a2825524849b82a28873f83bf2986b1fddcf2a21a411c"
+    },
+    {
+      "path": "app-icons/warehouse.bin",
+      "bytes": 588,
+      "sha256": "950fb3dfe8eec756134a90663202515174d56db205724db3b692e9d232545495"
+    },
+    {
+      "path": "app-icons/scenes.png",
+      "bytes": 893,
+      "sha256": "d6f830a13043a8e0f15ae1d96a4d842ae8d02fd2fc51df1246bc8d5dc346856a"
+    },
+    {
+      "path": "app-icons/scenes.bin",
+      "bytes": 588,
+      "sha256": "2eda9a3d300bd0e6a6bed488de80f93012a759022a9ad08f5924dc4eb30b32ea"
+    },
+    {
+      "path": "app-icons/fishing.png",
+      "bytes": 985,
+      "sha256": "23313298e930117b628e6cdc7384b4e84bbfde2b9c73b7d0f96dae2444e13746"
+    },
+    {
+      "path": "app-icons/fishing.bin",
+      "bytes": 588,
+      "sha256": "86a8811f92f87fdb135b0c07965eb2d56a7670575ae1d46b9382c8aa06b2e749"
+    },
+    {
+      "path": "app-icons/steps.png",
+      "bytes": 1214,
+      "sha256": "8fc1605cb795327d739dd3a78ba24aaebf6b635768858aa2cc84d390e0cd7ffd"
+    },
+    {
+      "path": "app-icons/steps.bin",
+      "bytes": 588,
+      "sha256": "d6626b906652b6c34778079faaf17078cef5bf1b90f2ca164a76aecf98114b1d"
+    },
+    {
+      "path": "app-icons/tarot.png",
+      "bytes": 1139,
+      "sha256": "4382d1a2d6aa443f650a1f4730effadb8f7bcd746f92039faf866451b858c612"
+    },
+    {
+      "path": "app-icons/tarot.bin",
+      "bytes": 588,
+      "sha256": "ffee33eee0b68c07c5064807275d1cd6cd4f92ebe3277e336e4e74cf2824f093"
+    },
+    {
+      "path": "app-icons/hospital.png",
+      "bytes": 1019,
+      "sha256": "6a39d39d0540fbca0fa7f9f101249258ffeeeffc7939fe67f2b4590ecaf6bc5e"
+    },
+    {
+      "path": "app-icons/hospital.bin",
+      "bytes": 588,
+      "sha256": "27ef0c4722ad24187ac48ba0e33728008e37ad58371a07217f1506475dbc254a"
+    },
+    {
+      "path": "app-icons/badges.png",
+      "bytes": 1088,
+      "sha256": "4858fb18b72c0c20b72e261625dccc05465566120d2e15fe738114d13e93d604"
+    },
+    {
+      "path": "app-icons/badges.bin",
+      "bytes": 588,
+      "sha256": "23659cba036f063e12cc1b2ab3688043eafae47efbc2270f9b543e492005613b"
+    },
+    {
+      "path": "app-icons/legend.png",
+      "bytes": 1071,
+      "sha256": "40b045887c23a9c4ade322670f3b28ec3570495e37b6181133ceadfb8f9e6b7f"
+    },
+    {
+      "path": "app-icons/legend.bin",
+      "bytes": 588,
+      "sha256": "2b800aebdd6082ff107445b76bd52d6437f893e7758e3677545d4bf5b58545d7"
+    },
+    {
+      "path": "app-icons/settings.png",
+      "bytes": 1175,
+      "sha256": "1571f4f6a923e8f6fe2cf530cdf5a22ae063f8a5d09254b317f9690abe00c334"
+    },
+    {
+      "path": "app-icons/settings.bin",
+      "bytes": 588,
+      "sha256": "1656fd5c123712c809785395121c8e1f68615ceaec2e52a3ae4b7783eb7d30e8"
+    },
+    {
+      "path": "app-icons/pokedex.png",
+      "bytes": 966,
+      "sha256": "a0fe7d24f30f82e124f9660f6879e7867f390f6a64b090b9a29543687063265b"
+    },
+    {
+      "path": "app-icons/pokedex.bin",
+      "bytes": 588,
+      "sha256": "100d122baf276cfb9167e97da19087dff9dd9d6b24d22e4fc02ba70fce30bb77"
+    },
+    {
+      "path": "app-icons/collection.png",
+      "bytes": 1012,
+      "sha256": "55ce094d3013ba3ea103fd5af5faad0e6cebef94d0c059c673669281f2b7f753"
+    },
+    {
+      "path": "app-icons/collection.bin",
+      "bytes": 588,
+      "sha256": "0018d9dbb86c8fa13f92e10ccb88fd29feb690416497abb8dcb0d207e84530de"
+    }
+  ]
+}
