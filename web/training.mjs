@@ -1,4 +1,4 @@
-import {trainingReward,balance} from './balance-rules.mjs?v=trainingxp2-variety1';
+import {trainingReward,balance} from './balance-rules.mjs?v=trainingactuallevel1-trainingxp2-variety1';
 import {trainingScenes,trainingTypeChart} from './training-catalog.mjs?v=variety1';
 export {trainingScenes};
 export const trainingApproachMs=1800;

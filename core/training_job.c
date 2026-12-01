@@ -49,7 +49,7 @@ bool pp_training_restore(pp_training *t,pp_game *g){
  t->battle.gym=r->gym;t->battle.seconds=r->battle_seconds;t->battle.battle_next=r->battle_next;
  t->battle.rng=r->battle_rng;t->battle.battle_round=r->battle_round;t->battle.battling=r->battling;t->battle.battle_pet=r->battle_pet;
  t->battle.battle_hp=r->hp[0];t->battle.enemy_hp=r->hp[1];t->battle.battle_max_hp=r->hp[2];t->battle.enemy_max_hp=r->hp[3];
- /* Older running jobs may already exceed the new limit. Preserve earned rewards. */
+ /* Completed receipts stay completed; active checkpoints retain earned rewards. */
  if(r->status==1&&r->elapsed_ms>=PP_TRAINING_DURATION_MS){g->training.pending_ms=0;pp_training_job_finish(t,g);}
  return true;
 }

@@ -1,4 +1,21 @@
 import {balance} from './balance-config.mjs?v=variety1';
+export function wildLevelLimit(form,chains){
+ const chain=chains.find(c=>c.species===form.species);
+ if(!chain||chain.branches)return 60;
+ const index=chain.nationalIds.indexOf(form.nationalId);
+ if(index<0||index>=chain.nationalIds.length-1)return 60;
+ return (chain.steps?.[index]?.level??chain.levels?.[index])||60;
+}
+export function wildEncounterLevel(form,chains,partnerLevel,random=Math.random){
+ const chain=chains.find(c=>c.species===form.species);
+ const index=chain?.nationalIds.indexOf(form.nationalId)??0;
+ let minimum=1;
+ if(chain&&!chain.branches)for(let i=0;i<index;i++)minimum=Math.max(minimum,chain.steps?.[i]?.level??chain.levels?.[i]??0);
+ const maximum=Math.min(60,Math.max(1,partnerLevel),wildLevelLimit(form,chains));
+ if(minimum>maximum)return null;
+ const floor=Math.max(minimum,maximum-3);
+ return floor+Math.min(maximum-floor,Math.max(0,Math.floor(random()*(maximum-floor+1))));
+}
 export function highestWildPartner(pets,traveler=-1){
  let best=-1;pets.forEach((p,i)=>{if(p&&i!==traveler&&!p.sleeping&&(p.health??100)>=30&&(p.energy??80)>=3&&(best<0||p.level>pets[best].level))best=i});return best;
 }

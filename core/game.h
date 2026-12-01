@@ -5,6 +5,7 @@
 #include "pokedex_roster.h"
 #include "travel_catalog.h"
 #include "fish_catalog.h"
+#include "balance_config.h"
 #define PP_PETS 5
 #define PP_SPECIES 79
 #define PP_EVOLUTIONS 69
@@ -122,8 +123,7 @@ typedef struct { uint8_t nature, iv[6]; char nickname[PP_NAME_BYTES]; } pp_ident
 typedef struct { uint32_t xp_fraction; uint16_t energy_fraction; uint8_t battles, energy_discount; } pp_pet_balance;
 typedef struct { pp_pet pet; uint8_t declined; pp_growth growth; pp_identity identity; uint8_t pats_today; pp_pet_balance balance; } pp_stored_pet;
 extern const char *const pp_nature_names[PP_NATURES];
-#define PP_TRAINING_DURATION_MS 3600000u
-/* Accept existing v16 checkpoints and receipts from the former three-hour rule. */
+/* Retain the frozen save validation ceiling for historical checkpoints/receipts. */
 #define PP_TRAINING_LEGACY_DURATION_MS 10800000u
 /* Pointer-free v16 job checkpoint, committed atomically with awarded inventory. */
 typedef struct {
@@ -214,6 +214,7 @@ unsigned pp_scene_required(unsigned scene);
 unsigned pp_prosperity(const pp_game *);
 unsigned pp_care_hp(const pp_game *,unsigned pet);
 unsigned pp_battle_xp(const pp_pet *,unsigned level,unsigned enemy_level);
+unsigned pp_award_training_xp(pp_game *,unsigned pet,unsigned level,unsigned enemy_level,unsigned defeated,unsigned count,bool win);
 unsigned pp_award_battle_xp(pp_game *,unsigned pet,unsigned level,unsigned enemy_level,unsigned defeated,unsigned count,bool win,unsigned multiplier);
 void pp_spend_energy(pp_game *,unsigned pet,unsigned amount);
 void pp_training_cost(pp_game *,unsigned pet,bool fainted);

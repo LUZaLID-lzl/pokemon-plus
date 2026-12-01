@@ -1,20 +1,21 @@
 import {createUITransitions} from './ui-transitions.mjs?v=entrance1';
+import {fishingReward,fishingBase} from './fishing-rewards.mjs?v=fishcoins3';
 import {sortWarehouse,warehouseSortLabels} from './warehouse-sort.mjs?v=warehousesort2';
 import {drawBattleTypes,drawTypeIcon,battleArtTypes,battleTypeNames} from './battle-types.mjs?v=petinfotypes1';
 import {shop,shopEnabled,shopReelView,shopReelAdvance} from './shop.mjs?v=shopreel2';
 import {trainingDiscovery} from './training-events.mjs?v=variety1';
-import {createTrainingJob,trainingDurationMs} from './training-job.mjs?v=autosupply1-trainingxp2-immunity1-variety1';
+import {createTrainingJob,trainingDurationMs} from './training-job.mjs?v=trainingactuallevel1-training3hours1-autosupply1-trainingxp2-immunity1-variety1';
 import {itemDrop,itemDropDuration} from './item-drop.mjs?v=itemdrop1';
 import {talkKinds,talkContext,itemTalk,pickTalk} from './pet-dialogue.mjs?v=pettalk1';
 import {battleEntryState,battleEntryPaint,battleEntryDuration} from './battle-entrance.mjs?v=entry1';
 import {drawBattleHp,drawBattleBall,drawBattleRelations} from './battle-hud.mjs?v=relations3-traininghud1';
-import {trainingScenes,trainingApproachMs} from './training.mjs?v=trainingxp2-immunity1-variety1';
+import {trainingScenes,trainingApproachMs} from './training.mjs?v=trainingactuallevel1-trainingxp2-immunity1-variety1';
 import {trainingScenery,trainingThemes,trainingPosition,trainingBattleElements,trainingExitRows} from './training-scenery.mjs?v=trainingsmooth1';
 import {hospitalScenery} from './hospital-scenery.mjs?v=care1';
 import {createHospital,hospitalFall,hospitalSlot,hospitalRounds} from './hospital.mjs?v=variety1';
 import {createHomeConflict,sampleHomeConflict} from './home-conflict.mjs?v=homeconflict1';
 import {advanceEnergy,energyBiscuit} from './pet-energy.mjs?v=variety1';
-import {createFishing,fishWeight,fishWeightTotal} from './fishing-preview.mjs?v=variety1';
+import {createFishing,fishWeight,fishWeightTotal} from './fishing-preview.mjs?v=fishcoins3-variety1';
 import {fishCatalog} from './fish-catalog.js?v=fishingdex1';
 import {createHomeBehavior,homeKinds,homeScenePatrol} from './home-behavior.mjs?v=nestwalk3';
 import {groundProject,routeSample,groundAdvance} from './home-navigation.mjs?v=nestwalk3';
@@ -24,19 +25,19 @@ import {pageCanMove,pageMove} from './pagination.mjs?v=bounded1';
 import {appMenuPages,appMenuLabels,appMenuPosition,createSceneMenu} from './menu-preview.mjs?v=bounded1-variety1';
 import {createLegendPreview,isLegend,legendIds} from './legend-preview.mjs?v=legendstyle2';
 import {createWorkspace} from './workspace.js?v=bounded1-switcharrows1-workspace3-skills316-ready-legend1';
-import {createWildPreview,highestWildPartner} from "./wild-preview.mjs?v=variety1";
+import {createWildPreview,highestWildPartner,wildLevelLimit,wildEncounterLevel} from "./wild-preview.mjs?v=wildevolution1-variety1";
 import {createHatchPreview} from './hatch-preview.js?v=traininggrowth2-eggtime1-scenenests1';
 import {eggGlow} from './egg-glow.mjs?v=eggdot1';
 import {sampleIntro,INTRO_MS} from './intro.js?v=1';
 import {createDailyPreview,tarotNames,tarotEffects} from './daily.js?v=variety1';
-import {createEvolutionDemo,evolutionStep} from './evolution-choice.js?v=autosupply1-warehouseidle1-shoplottery1';
+import {createEvolutionDemo,evolutionStep} from './evolution-choice.js?v=scenerest1-trainingactuallevel1-training3hours1-fishcoins3-autosupply1-warehouseidle1-shoplottery1';
 import {createSceneMotion} from './scene-motion.js?v=pondwind1';
 import {renderFishingScenery} from './fishing-scenery.js?v=pondwind1';
 import {lakePatrol,lakeApproach,lakeDrop,lakeInFront,lakeNearestPhase} from './sacred-lake.js?v=lake3';
 import {sampleSceneEffects,drawSceneEffects} from './scene-effects.js?v=scene-fx14';
 import {createAnimationPlayer} from './animation-player.js?v=0211-pets136-copy1';
 import {collectionItems,createCollectionDemo,ownsAchievement} from './collection.js?v=achievements1';
-const assetRevision='bagicons1-bounded1-warehousesort2-settingsmenu1-autosupply1-petcard1-petinfotypes1-warehouseidle1-trainingxp2-travelmotion2-shopreel2-relations3-relations2-shoppolish2-relations1-battletypes1-shoplottery1-immunity1-shoppurchase1-completionqueue2-variety1-batterybolt1-scene83fpsrestore1-petpatrolrestore1-sceneusehome1-scenerevert120ms1-ambient33ms1-trainingsmooth1-trainingresult2-pettalk1-hospitalpace1-boothome1-bag4cols1-itemdrop1-trainingheader1-scrolltraining2-entryall1-entry1-traininghud1-training5-nestwalk3-batterycharge1-hospitalcare1-hospitaljoy1-hospital1-holdhome1-shopprice1-pondright1-pondabove1-pondicons1-pondwind1-bagorder1-fishingdex1-bagpages1-itemgrid1-essence1-wildauto1-lowername1-fishingopen1-homeconflict1-travelconfirm1-hatchreveal1-navlayout1-warehouse9-switchpos1-switcharrows1-sceneblur1-scenepanorama1-dexorder1-eggtime1-apporder2-fishing2-scenereward1-sleep1-menubg2-travelready2-warehouseicon2-appspacing2-scenenests6-eggdot1-grid9-gymbusy1-homeinteract2-travelsettlement1-patdaily20-1-rosterreturn1-regions1-gymrecommend1-achievements1-hatchrandom1-batterybag1-settingsver1-battle15x1-wildresult3-apporder1-gymicon1-capturepixel1-warehouse1-0320-menustyle1-giftfind1-legendstyle2-pets151-scenes-clock38-unowned-collection-travel3-ready1-intro5-home1-gymstart1-scenefx3-branches2-vermilion1-gymstamp2-scenery2-citytitle1-doorteam1-doorfloor2-petinfo3-celadon1-fuchsia1-saffron1-cinnabar1-viridian1-skills151b-hatchicon1-toast1-wild3-fxvisible1-weatherfull1-ambientfull2-cometmaple2-skycomet1-lake13b-homespace1-fxchance30-settingsswitch1-treeheight1-treecherry1-treedepth1-cavebats1-tumbleweed3-skycloud1-skills316-level60-ready';
+const assetRevision='bagicons1-bounded1-wildevolution1-scenerest1-trainingactuallevel1-training3hours1-fishcoins3-warehousesort2-settingsmenu1-autosupply1-petcard1-petinfotypes1-warehouseidle1-trainingxp2-travelmotion2-shopreel2-relations3-relations2-shoppolish2-relations1-battletypes1-shoplottery1-immunity1-shoppurchase1-completionqueue2-variety1-batterybolt1-scene83fpsrestore1-petpatrolrestore1-sceneusehome1-scenerevert120ms1-ambient33ms1-trainingsmooth1-trainingresult2-pettalk1-hospitalpace1-boothome1-bag4cols1-itemdrop1-trainingheader1-scrolltraining2-entryall1-entry1-traininghud1-training5-nestwalk3-batterycharge1-hospitalcare1-hospitaljoy1-hospital1-holdhome1-shopprice1-pondright1-pondabove1-pondicons1-pondwind1-bagorder1-fishingdex1-bagpages1-itemgrid1-essence1-wildauto1-lowername1-fishingopen1-homeconflict1-travelconfirm1-hatchreveal1-navlayout1-warehouse9-switchpos1-switcharrows1-sceneblur1-scenepanorama1-dexorder1-eggtime1-apporder2-fishing2-scenereward1-sleep1-menubg2-travelready2-warehouseicon2-appspacing2-scenenests6-eggdot1-grid9-gymbusy1-homeinteract2-travelsettlement1-patdaily20-1-rosterreturn1-regions1-gymrecommend1-achievements1-hatchrandom1-batterybag1-settingsver1-battle15x1-wildresult3-apporder1-gymicon1-capturepixel1-warehouse1-0320-menustyle1-giftfind1-legendstyle2-pets151-scenes-clock38-unowned-collection-travel3-ready1-intro5-home1-gymstart1-scenefx3-branches2-vermilion1-gymstamp2-scenery2-citytitle1-doorteam1-doorfloor2-petinfo3-celadon1-fuchsia1-saffron1-cinnabar1-viridian1-skills151b-hatchicon1-toast1-wild3-fxvisible1-weatherfull1-ambientfull2-cometmaple2-skycomet1-lake13b-homespace1-fxchance30-settingsswitch1-treeheight1-treecherry1-treedepth1-cavebats1-tumbleweed3-skycloud1-skills316-level60-ready';
 const {version:appVersion}=await fetch(`version.json?v=${assetRevision}`).then(r=>{if(!r.ok)throw Error('Version unavailable');return r.json()});
 document.querySelector('footer span').firstChild.textContent=`v${appVersion} 已同步 `;
 let ambientStart=performance.now();
@@ -101,11 +102,13 @@ function nextTravelDestination(){
  travelPreviewDestination=roll%count;
 }
 
-const wildPreview=createWildPreview({storage:localStorage,onSpawn:()=>chooseLocalEncounter()?wildPreviewPet.id:null});
+const wildPreview=createWildPreview({storage:localStorage,onSpawn:()=>chooseLocalEncounter()?{art:wildPreviewPet.id,level:wildPreviewLevel}:null});
 let wildPreviewX=236;
 function wildPartnerIndex(){return highestWildPartner(previewIndividuals.map(id=>evolutionDemo.state.pets.find(p=>p.id===id)))}
-let wildPreviewPet=manifest.pets[wildPreview.encounter]||manifest.pets.find(p=>p.nationalId===16);preloadPet(wildPreviewPet.id);
-function chooseLocalEncounter(){const pool=encounterPool(manifest.habitats,manifest.pets,scene);if(!pool.length)return false;const owned=new Set(evolutionDemo.state.pets.map(p=>manifest.pets[p.art]?.species)),missing=pool.filter(p=>!owned.has(p.species)),eligible=missing.length&&Math.random()<.5?missing:pool;wildPreviewPet=eligible[Math.floor(Math.random()*eligible.length)];preloadPet(wildPreviewPet.id);return true}
+const savedWildEncounter=wildPreview.encounter;
+let wildPreviewPet=manifest.pets[savedWildEncounter?.art??savedWildEncounter]||manifest.pets.find(p=>p.nationalId===16);preloadPet(wildPreviewPet.id);
+let wildPreviewLevel=Math.min(wildLevelLimit(wildPreviewPet,manifest.evolution.chains),Number.isInteger(savedWildEncounter?.level)&&savedWildEncounter.level>=1&&savedWildEncounter.level<=60?savedWildEncounter.level:8);
+function chooseLocalEncounter(){const pool=encounterPool(manifest.habitats,manifest.pets,scene);if(!pool.length)return false;const owned=new Set(evolutionDemo.state.pets.map(p=>manifest.pets[p.art]?.species)),missing=pool.filter(p=>!owned.has(p.species)),eligible=missing.length&&Math.random()<.5?missing:pool;wildPreviewPet=eligible[Math.floor(Math.random()*eligible.length)];const partner=wildPartnerIndex(),level=partner<0?1:evolutionDemo.state.pets.find(p=>p.id===previewIndividuals[partner]).level;wildPreviewLevel=wildEncounterLevel(wildPreviewPet,manifest.evolution.chains,level);preloadPet(wildPreviewPet.id);return true}
 const wildMarkPixels=['01110','12221','12221','12221','12221','01110','00000','01110','12221','01110'];
 const wildCounter=document.querySelector('#wild-countdown');
 function placeWildCountdown(){
@@ -232,7 +235,7 @@ const collectionInfo=x=>`${manifest.collection.qualities[x.quality].name} · ${x
 let previewIndividuals=[];
 if(!evolutionDemo.state.pets.length&&chosen){try{evolutionDemo.add(starters.find(p=>p.dex===chosen).species)}catch{}}
 try{evolutionDemo.advanceCare()}catch{}
-setInterval(()=>{try{evolutionDemo.advanceCare();coins=evolutionDemo.state.coins}catch{}},5000);
+setInterval(()=>{try{evolutionDemo.advanceCare({busyIds:['gymfight','wildfight'].includes(page)?previewIndividuals:[]});coins=evolutionDemo.state.coins}catch{}},5000);
 function syncCompanions(){const pets=evolutionDemo.state.active.map(id=>evolutionDemo.state.pets.find(p=>p.id===id)).filter(Boolean);if(pets.length){previewPets=pets.map(p=>p.art);previewIndividuals=pets.map(p=>p.id)}homeClocks.clear();}
 syncCompanions();
 let warehousePage=0,warehouseSort=0,individualId=null,individualFromWarehouse=false;
@@ -502,7 +505,7 @@ document.addEventListener('visibilitychange',()=>{if(page==='fishing')fishingPre
 function drawFishingMenu(){
  ctx.fillStyle='#102d3b';ctx.fillRect(0,0,360,360);
  const colors=['#a5d6c0','#8ccae0','#cda9e5','#f0ca75'];
- if(fishingMode===3){const f=fishCatalog[fishingDetail];text('鱼图鉴',180,52,18,'#e5eada');text(`No.${String(f.id+1).padStart(2,'0')} · ${['常见','少见','稀有','珍奇'][f.rarity]}`,180,78,12,colors[f.rarity]);image(f.image,132,100,96,64);text(f.name,180,192,18,'#e5eada');text(`捕获 ${evolutionDemo.state.fishCaught[f.id]} 次 · ${Math.max(2,Math.floor(f.coins/6))} 基础金币`,180,220,12,'#b9cdb7');text(`普通概率 ${(f.weight/10).toFixed(1)}%`,180,244,12,'#9bc1b3');text(`精准概率 ${(Math.floor(fishWeight(f.id,2)*1000/fishWeightTotal(2))/10).toFixed(1)}%`,180,267,12,'#f0d295');returnButton();return}
+ if(fishingMode===3){const f=fishCatalog[fishingDetail];text('鱼图鉴',180,52,18,'#e5eada');text(`No.${String(f.id+1).padStart(2,'0')} · ${['常见','少见','稀有','珍奇'][f.rarity]}`,180,78,12,colors[f.rarity]);image(f.image,132,100,96,64);text(f.name,180,192,18,'#e5eada');text(`捕获 ${evolutionDemo.state.fishCaught[f.id]} 次 · ${fishingReward(fishingBase(f))} 基础金币`,180,220,12,'#b9cdb7');text(`普通概率 ${(f.weight/10).toFixed(1)}%`,180,244,12,'#9bc1b3');text(`精准概率 ${(Math.floor(fishWeight(f.id,2)*1000/fishWeightTotal(2))/10).toFixed(1)}%`,180,267,12,'#f0d295');returnButton();return}
  const pets=fishingReserves(),total=fishingMode===1?pets.length:fishCatalog.length,pages=Math.ceil(total/6);fishingPage=Math.min(fishingPage,Math.max(0,pages-1));
  text(fishingMode===1?'选择陪钓伙伴':'鱼图鉴',180,52,18,'#e5eada');text(fishingMode===1?`仓库伙伴 · ${pages?fishingPage+1:0} / ${pages}`:`已发现 ${evolutionDemo.state.fishCaught.filter(Boolean).length} / ${fishCatalog.length} · ${fishingPage+1} / ${pages}`,180,77,12,'#9bc1b3');
  if(!total){text('仓库暂无伙伴',180,157,14,'#c9ddd0');text('可在仓库收回场景伙伴',180,182,12,'#9bc1b3')}
@@ -890,7 +893,7 @@ function draw(){
   box(38,155,284,13,'#243e4b',0);
   box(132,52,96,20,'#b85d65',10);text('野生相遇',180,67,12,'#fff0da');text(wildPreviewPet.name,180,100,18,'#fff5df');
   for(const [r,c] of [[44,'#243e4b'],[40,'#f7f1df'],[35,'#dce9df']]){ctx.beginPath();ctx.arc(180,164,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-  image(wildPreviewPet.frames[0],156,141,48,48);box(212,129,44,20,'#294b57',10);text('Lv.8',234,144,12,'#f5edcf');
+  image(wildPreviewPet.frames[0],156,141,48,48);box(212,129,44,20,'#294b57',10);text('Lv.'+wildPreviewLevel,234,144,12,'#f5edcf');
   const partner=wildPartnerIndex(),individual=evolutionDemo.state.pets.find(p=>p.id===previewIndividuals[partner]);box(112,226,136,24,'#dfe8df',12);text(partner<0?'暂无可出战伙伴':manifest.pets[previewPets[partner]].name+' Lv.'+individual.level,180,242,12,'#42636b');
   
   ctx.restore();ctx.beginPath();ctx.arc(180,176,140,0,Math.PI*2);ctx.strokeStyle='#203c49';ctx.lineWidth=3;ctx.stroke();
@@ -1011,7 +1014,7 @@ function openPage(next,{reveal=true,holdHome=false}={}){
   if(page==='wildcapture')captureTimer=setTimeout(()=>{if(page==='wildcapture')openPage('wildsuccess',{reveal:false})},2900);
   if(['wildcaught','wildduplicate'].includes(page)){
    hit('放走',100,296,72,32,()=>openPage('home'));
-   hit(ballStock||evolutionDemo.state.trainingItems[7]?'使用咕噜球捕捉':'购买咕噜球',188,296,72,32,()=>{if(captureCommitted){toast('本次已捕捉');return}if(!ballStock&&!evolutionDemo.state.trainingItems[7]){wildShopReturn=true;toast('先在商店购买咕噜球');openPage('shop');return}try{const p=evolutionDemo.add(wildPreviewPet.id,8);if(evolutionDemo.state.trainingItems[7])evolutionDemo.useTrainingItem(7);else ballStock--;captureCommitted=true;unlockBrowserPet(p.art);syncCompanions();openPage('wildcapture')}catch(e){toast(e.message)}});
+   hit(ballStock||evolutionDemo.state.trainingItems[7]?'使用咕噜球捕捉':'购买咕噜球',188,296,72,32,()=>{if(captureCommitted){toast('本次已捕捉');return}if(!ballStock&&!evolutionDemo.state.trainingItems[7]){wildShopReturn=true;toast('先在商店购买咕噜球');openPage('shop');return}try{const p=evolutionDemo.add(wildPreviewPet.id,wildPreviewLevel);if(evolutionDemo.state.trainingItems[7])evolutionDemo.useTrainingItem(7);else ballStock--;captureCommitted=true;unlockBrowserPet(p.art);syncCompanions();openPage('wildcapture')}catch(e){toast(e.message)}});
   }
  }
  else if(page==='home'||page==='wildalert'){if(page==='wildalert')hit('查看野生伙伴',wildPreviewX,150,48,84,()=>{if(wildPreview.reveal())openPage('wild',{reveal:false})});hit('APP',106,284,44,44,()=>openPage('apps'));hit('BAG',158,284,44,44,()=>openPage('bag'));hit('SHOP',210,284,44,44,()=>openPage('shop'))}

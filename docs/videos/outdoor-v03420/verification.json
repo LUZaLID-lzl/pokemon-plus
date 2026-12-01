@@ -1,0 +1,296 @@
+{
+  "version": "0.34.20",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 40.5,
+  "frames": 972,
+  "rendered3DFrames": 1008,
+  "videoSha256": "15cf2cfc5999f5b0b8646f5f29be14f5f1dec56e34bc95a3953a7f1ce68089f9",
+  "chapters": [
+    {
+      "name": "shop",
+      "title": "出发前， 备点小惊喜",
+      "startSeconds": 0.0,
+      "features": "商店补给 · 趣味抽奖"
+    },
+    {
+      "name": "care",
+      "title": "一颗树果， 拉近距离",
+      "startSeconds": 5.75,
+      "features": "场景内使用物品"
+    },
+    {
+      "name": "egg",
+      "title": "把新的期待， 放进宠物蛋",
+      "startSeconds": 11.5,
+      "features": "放置宠物蛋 · 摇动启动"
+    },
+    {
+      "name": "scenes",
+      "title": "换一片风景， 继续同行",
+      "startSeconds": 17.25,
+      "features": "多种场景自由切换"
+    },
+    {
+      "name": "training",
+      "title": "带着伙伴， 结伴去历练",
+      "startSeconds": 23.0,
+      "features": "结伴探索 · 途中遭遇"
+    },
+    {
+      "name": "fishing",
+      "title": "在湖边， 等一次心动",
+      "startSeconds": 28.75,
+      "features": "等待咬钩 · 收杆与收获"
+    },
+    {
+      "name": "gym",
+      "title": "下一站， 道馆见",
+      "startSeconds": 34.5,
+      "features": "三宠编队 · 道馆对战"
+    }
+  ],
+  "ffprobe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 497664,
+        "duration": "40.500000",
+        "bit_rate": "2805511",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "972",
+        "extradata_size": 47,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc62.11.100 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 1944000,
+        "duration": "40.500000",
+        "bit_rate": "192130",
+        "nb_frames": "1900",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/Users/lzl/Documents/code/mine/es32-workbench/pokemon-plus/docs/videos/outdoor-v03420/pokemon-plus-outdoor-1080x1920.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "40.500000",
+      "size": "15205559",
+      "bit_rate": "3003567",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf62.3.100"
+      }
+    }
+  },
+  "physicalDeviceVideo": false,
+  "appearanceReference": "assets/reference/courtyard-watch-20261022.png",
+  "screenSource": "Current shared LVGL renderer, separate deterministic offline fixture; real pointer events; edited native footage as listed in build/outdoor-v03420/capture-manifest.json",
+  "music": "Original locally synthesized score, no external samples",
+  "firmwareChanged": false,
+  "deviceSaveAccessed": false,
+  "audioPeak": 0.29698102096548284,
+  "audioRms": 0.06500000000000002,
+  "finalQa": {
+    "completeDecodeWithoutErrors": true,
+    "encodedVisualSamples": 14,
+    "allSevenChaptersMoving": [
+      {
+        "chapter": "shop",
+        "encodedSampleMeanPixelChange": 8.522749485596707
+      },
+      {
+        "chapter": "care",
+        "encodedSampleMeanPixelChange": 10.861911008230452
+      },
+      {
+        "chapter": "egg",
+        "encodedSampleMeanPixelChange": 9.591244855967078
+      },
+      {
+        "chapter": "scenes",
+        "encodedSampleMeanPixelChange": 12.814778806584362
+      },
+      {
+        "chapter": "training",
+        "encodedSampleMeanPixelChange": 9.458271604938272
+      },
+      {
+        "chapter": "fishing",
+        "encodedSampleMeanPixelChange": 10.31982767489712
+      },
+      {
+        "chapter": "gym",
+        "encodedSampleMeanPixelChange": 12.697343106995884
+      }
+    ],
+    "productionSourcesUnchanged": [
+      "CMakeLists.txt",
+      "core/game.c",
+      "main/game_ui.c",
+      "main/fishing_view.c",
+      "main/training_view.c",
+      "main/battle_view.c"
+    ],
+    "audioChecks": {
+      "sampleRate": 48000,
+      "durationSeconds": 40.5,
+      "channels": 2,
+      "peak": 0.29698102096548284,
+      "rms": 0.06500000000000002,
+      "clippedSamples": 0
+    },
+    "nativeCaptureManifest": "build/outdoor-v03420/capture-manifest.json",
+    "renderProgress": [
+      {
+        "chapter": "shop",
+        "frames": 144,
+        "renderSeconds": 92.05
+      },
+      {
+        "chapter": "care",
+        "frames": 144,
+        "renderSeconds": 157.93
+      },
+      {
+        "chapter": "egg",
+        "frames": 144,
+        "renderSeconds": 147.39
+      },
+      {
+        "chapter": "scenes",
+        "frames": 144,
+        "renderSeconds": 154.26
+      },
+      {
+        "chapter": "training",
+        "frames": 144,
+        "renderSeconds": 170.65
+      },
+      {
+        "chapter": "fishing",
+        "frames": 144,
+        "renderSeconds": 150.51
+      },
+      {
+        "chapter": "gym",
+        "frames": 144,
+        "renderSeconds": 153.81
+      }
+    ],
+    "encodedContactVisuallyReviewed": true,
+    "posterAndStoryboardVisuallyReviewed": true,
+    "localPlayerAndVideoHttp200": true
+  },
+  "toolSha256": {
+    "preview/preview.c": "3f277814a4a7845cf7b0bd366f898b97ad230b6efe3b1084d00467ee1e4d2b45",
+    "preview/showcase_film.h": "1e02e80263304242f3eedf37d3ff203da5718a0f9b160db6468abbd9d466c784",
+    "tools/capture_outdoor_showcase.py": "bf4fd13223d7062403f762335be9c29ea67c78f2cc9c0b27b57023e27ab0df36",
+    "tools/render_outdoor_showcase.py": "7c767efa120457e56bc022d46253afade83a5cfb617cc8ddaa2a37bd1b58c9ef",
+    "tools/finish_outdoor_showcase.py": "2f2d3db6a01276be70307842ecbb02810ec76f68602f270be530ac47951441b2"
+  },
+  "fileBytes": 15205559
+}

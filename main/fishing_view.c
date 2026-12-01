@@ -157,7 +157,7 @@ static void detail(void){
   snprintf(s,sizeof(s),"No.%02u · %s",id+1,rarities[f->rarity]);caption(s,65,65,230,&pp_font_12,tints[f->rarity]);
   lv_obj_t *im=lv_image_create(view.root);pp_image_set_src(im,view.fish_sources[id]);lv_obj_set_pos(im,132,100);
   caption(f->name,50,175,260,&pp_font_18,0xe5eada);
-  snprintf(s,sizeof(s),"捕获 %u 次 · %u 金币",(unsigned)view.game->fish_caught[id],f->coins);caption(s,50,207,260,&pp_font_12,0xb9cdb7);
+  snprintf(s,sizeof(s),"捕获 %u 次 · %u 金币",(unsigned)view.game->fish_caught[id],pp_fishing_reward(id,0,0));caption(s,50,207,260,&pp_font_12,0xb9cdb7);
   snprintf(s,sizeof(s),"普通概率 %u.%u%%",f->weight/10,f->weight%10);caption(s,50,231,260,&pp_font_12,0x9bc1b3);
   unsigned chance=pp_fishing_weight(id,2)*1000/pp_fishing_weight_total(2);
   snprintf(s,sizeof(s),"精准概率 %u.%u%%",chance/10,chance%10);caption(s,50,254,260,&pp_font_12,0xf0d295);

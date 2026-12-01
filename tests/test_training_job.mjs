@@ -22,7 +22,7 @@ assert(demo.trainingBusy(pet.id));demo.setActive([pet.id]);assert.throws(()=>dem
 const before=t.snapshot(),persistent=structuredClone(demo.state);fail=true;assert.throws(()=>t.advance(60000),/quota/);assert.deepEqual(t.snapshot(),before);assert.deepEqual(demo.state,persistent);
 fail=false;t.advance(60000);assert.equal(t.job.elapsedMs,60000);assert.deepEqual(demo.state.training,t.snapshot());
 const reloaded=createEvolutionDemo({storage,roster:manifest.pets,chains:manifest.evolution.chains});assert(reloaded.trainingBusy(pet.id));
-console.log('PASS: 36 C/Web one-hour jobs match exactly (battles/XP/coins/item weights/levels/RNG), saved resume, no duplicate completion, atomic quota rollback/retry and busy individuals');
+console.log('PASS: 36 C/Web three-hour-limit jobs match exactly (battles/XP/coins/item weights/levels/RNG), saved resume, no duplicate completion, atomic quota rollback/retry and busy individuals');
 
 // Checkpoint time is processed time, so a second reload cannot lose offline catch-up.
 const anchored=createTrainingJob({manifest,getPets:()=>demo.state.pets,commit:()=>{},seed:123,now:()=>100000});anchored.start(0,[pet.id]);anchored.advance(60000);assert.equal(anchored.job.wallAt,160000);anchored.checkpoint();assert.equal(anchored.job.wallAt,160000);
@@ -34,7 +34,7 @@ console.log('PASS: processed-time checkpoints, invalid saves rejected, full inve
 
 let result;
 for(const varied of [false,true]){let pets=[{id:'q',art:1,level:12,xp:0,health:90,food:90,clean:90,mood:90,energy:100,nature:0,ivs:[15,15,15,15,15,15]}],saved;const commit=(s,r)=>{saved=s;for(const row of r.xp){let p=pets[0],total=p.xp+row.xp;while(p.level<60&&total>=20*p.level){total-=20*p.level;p.level++}p.xp=p.level===60?0:total;Object.assign(p,row.changes)}};let t=createTrainingJob({manifest,getPets:()=>pets,commit,seed:123,now:()=>0});t.start(0,['q']);const spans=[17,51,233,1000,59999];let i=0;while(t.job.status===1){t.advance(varied?spans[i++%5]:60000);if(varied&&i%101===0){t.checkpoint();t=createTrainingJob({manifest,getPets:()=>pets,commit,saved,now:()=>0})}}if(!varied)result=t.snapshot();else assert.deepEqual(t.snapshot(),result)}
-console.log('PASS: varied foreground/background tick sizes and reloads preserve identical one-hour results');
+console.log('PASS: varied foreground/background tick sizes and reloads preserve identical three-hour results');
 
 // Completion receipts persist the original/end levels and acknowledge each individual once.
 t.advance(trainingDurationMs);assert(t.pendingGrowth);assert.deepEqual(t.job.startLevels,[12]);assert(t.job.endLevels[0]>12);assert(demo.trainingGrowthPending(pet.id));
@@ -47,7 +47,7 @@ const again=createTrainingJob({manifest,getPets:()=>demo.state.pets,commit:(s,r)
 const cappedPets=[{id:'cap',art:1,level:60,xp:0,health:90,food:90,clean:90,mood:90,energy:100,nature:0,ivs:[15,15,15,15,15,15]}];const capped=createTrainingJob({manifest,getPets:()=>cappedPets,commit:()=>{},seed:123,now:()=>0});capped.start(0,['cap']);capped.advance(trainingDurationMs);assert(!capped.pendingGrowth);assert.deepEqual(capped.job.startLevels,[60]);assert.deepEqual(capped.job.endLevels,[60]);
 console.log('PASS: completion growth receipts, cap/no-growth, queued notices survive reload, acknowledgements persist once, failed writes roll back and next job is protected');
 
-// Existing v16 running checkpoints beyond the new limit settle without replaying rewards.
+// Existing running checkpoints beyond one hour resume without replaying rewards.
 for(const phase of ['search','approach','alert','fight','result']){
  const pets=[{id:'legacy',art:1,level:12,xp:0,health:90,food:90,clean:90,mood:90,energy:100,nature:0,ivs:[15,15,15,15,15,15]}];
  let commits=0,fail=false;const commit=(s,r)=>{if(fail)throw Error('quota');commits++;assert.deepEqual(r.xp,[]);assert.equal(r.coins,0);assert(r.items.every(n=>n===0))};
@@ -55,15 +55,16 @@ for(const phase of ['search','approach','alert','fight','result']){
  for(let i=0;original.state.phase!==phase&&i<10000;i++)original.advance(40);
  assert.equal(original.state.phase,phase);const saved=original.snapshot();Object.assign(saved.job,{elapsedMs:5400000,ambientMs:5400000,lootChecks:90,pendingMs:17});
  assert(validTrainingSave(saved,manifest.pets,pets));const job=createTrainingJob({manifest,getPets:()=>pets,commit,saved,now:()=>0});
- fail=true;assert.throws(()=>job.advance(0),/quota/);assert.deepEqual(job.snapshot(),saved);fail=false;job.advance(0);
+ job.advance(0);assert.deepEqual(job.snapshot(),saved);assert.equal(commits,0);
+ fail=true;assert.throws(()=>job.finish(),/quota/);assert.deepEqual(job.snapshot(),saved);fail=false;job.finish();
  assert.equal(job.job.status,2);assert.equal(job.job.elapsedMs,5400000);assert.equal(job.job.pendingMs,0);assert(!job.busy('legacy'));assert.equal(commits,1);
  const receipt=job.snapshot();job.advance(trainingDurationMs);assert.deepEqual(job.snapshot(),receipt);assert.equal(commits,1);
  Object.assign(receipt.job,{elapsedMs:10800000,ambientMs:10800000,lootChecks:180,items:[100,0,0,0,0,0,0,0,0]});assert(validTrainingSave(receipt,manifest.pets,pets));
  const completed=createTrainingJob({manifest,getPets:()=>pets,commit,saved:receipt,now:()=>0});assert.deepEqual(completed.snapshot(),receipt);completed.advance(trainingDurationMs);assert.equal(commits,1);
  receipt.job.elapsedMs+=40;assert(!validTrainingSave(receipt,manifest.pets,pets));
 }
-assert.equal(trainingDurationMs,3600000);
-console.log('PASS: old running checkpoints in every phase settle at once, failed writes roll back, old three-hour receipts survive, no duplicate reward');
+assert.equal(trainingDurationMs,10800000);
+console.log('PASS: old running checkpoints in every phase continue past one hour, failed writes roll back, old three-hour receipts survive, no duplicate reward');
 
 for(const phase of ['search','approach','alert','fight','result','earned']){
  let pets=[{id:'quit',art:1,level:12,xp:0,health:90,food:90,clean:90,mood:90,energy:100,nature:0,ivs:[15,15,15,15,15,15]}],saved,fail=false,coins=0,items=Array(9).fill(0);

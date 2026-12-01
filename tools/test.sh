@@ -21,6 +21,9 @@ cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core
 "$root/tests/build/test_sleep"
 node "$root/tests/test_sleep.mjs"
 node "$root/tests/test_tree_essence.mjs"
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core" "$root/core/game.c" "$root/core/moves.c" "$root/core/training.c" "$root/core/training_job.c" "$root/tests/test_scene_rest.c" -lm -o "$root/tests/build/test_scene_rest"
+"$root/tests/build/test_scene_rest"
+node "$root/tests/test_scene_rest.mjs"
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core" "$root/tests/test_egg_glow.c" -o "$root/tests/build/test_egg_glow"
 "$root/tests/build/test_egg_glow"
 node "$root/tests/test_egg_glow.mjs"
@@ -159,6 +162,9 @@ cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core
 "$root/tests/build/test_wild_notice"
 
 node "$root/tests/test_wild_preview.mjs"
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core" "$root/core/game.c" "$root/core/moves.c" "$root/tests/test_wild_evolution.c" -lm -o "$root/tests/build/test_wild_evolution"
+"$root/tests/build/test_wild_evolution"
+node "$root/tests/test_wild_evolution.mjs"
 
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -g -I "$root/core" "$root/core/game.c" "$root/core/moves.c" "$root/tests/test_skill_balance.c" -lm -o "$root/tests/build/test_skill_balance"
 "$root/tests/build/test_skill_balance"

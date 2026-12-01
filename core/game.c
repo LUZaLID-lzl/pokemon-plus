@@ -1171,6 +1171,19 @@ void pp_gift_ack(pp_game *g) {
   if(!g->gift.pending)return;
   g->gift.pending=0;g->revision++;
 }
+static unsigned wild_level_ceiling(const pp_dex_entry *form) {
+  for(unsigned i=0;i<PP_EVOLUTIONS;i++) {
+    const pp_evolution_template *step=&pp_evolutions[i];
+    if(step->species==form->species && step->from_stage==form->stage && step->level)
+      return step->level;
+  }
+  return PP_MAX_LEVEL; /* Item evolutions and final forms have no level gate. */
+}
+static void wild_cap_pending(pp_game *g) {
+  if(g->wild.phase!=PP_WILD_PENDING)return;
+  unsigned cap=wild_level_ceiling(&pp_pokedex[g->wild.dex]);
+  if(g->wild.level>cap){g->wild.level=cap;g->revision++;}
+}
 static void wild_cooldown(pp_game *g){if(!g->wild_steps_left)g->wild_steps_left=PP_WILD_INTERVAL_MIN+random_next(g)%(PP_WILD_INTERVAL_MAX-PP_WILD_INTERVAL_MIN+1);g->wild.next_at=PP_WILD_STEP_MARK|g->wild_steps_left;}
 static void wild_charge(pp_game *g){if(g->wild_queue>=3)return;g->wild_queue++;g->wild_active_seconds=0;g->wild_steps_left=PP_WILD_INTERVAL_MIN+random_next(g)%(PP_WILD_INTERVAL_MAX-PP_WILD_INTERVAL_MIN+1);g->revision++;}
 static void wild_consume(pp_game *g){if(g->wild_queue)g->wild_queue--;g->wild_delay=60;g->wild_visible_left=PP_WILD_NOTICE_SECONDS;}
@@ -1188,6 +1201,7 @@ unsigned pp_wild_alert_remaining(const pp_game *g){return g->wild.phase==PP_WILD
 pp_result pp_wild_reveal(pp_game *g) {
   if(g->wild.phase!=PP_WILD_PENDING || !g->wild.next_at)return PP_NOT_READY;
   if(!pp_wild_alert_remaining(g)){pp_wild_dismiss(g);return PP_NOT_READY;}
+  wild_cap_pending(g);
   g->wild.next_at=0;g->wild.escape_at=UINT64_MAX;g->revision++;
   return PP_OK;
 }
@@ -1207,7 +1221,7 @@ void pp_wild_clear_result(pp_game *g) {
 void pp_wild_scene(pp_game *g,bool active) {
  unsigned elapsed=g->seconds>=g->wild_observed_seconds?(unsigned)(g->seconds-g->wild_observed_seconds):0;g->wild_observed_seconds=g->seconds;if(elapsed>5)elapsed=0;
  if(!active||g->scene>=12||g->gift.pending||g->battling||g->gym.mode||g->drop_active||g->digging||pp_needs_starter(g))return;
- if(g->wild.phase==PP_WILD_PENDING){if(g->wild.next_at&&elapsed){g->wild_visible_left=elapsed>=g->wild_visible_left?0:g->wild_visible_left-elapsed;if(!g->wild_visible_left)pp_wild_dismiss(g);}return;}
+ if(g->wild.phase==PP_WILD_PENDING){wild_cap_pending(g);if(g->wild.next_at&&elapsed){g->wild_visible_left=elapsed>=g->wild_visible_left?0:g->wild_visible_left-elapsed;if(!g->wild_visible_left)pp_wild_dismiss(g);}return;}
  if(g->wild.phase)return;
  if(g->wild_queue<3){g->wild_active_seconds+=elapsed;if(g->wild_active_seconds>=1200)wild_charge(g);}
  if(g->wild_delay){g->wild_delay=elapsed>=g->wild_delay?0:g->wild_delay-elapsed;return;}
@@ -1227,6 +1241,7 @@ void pp_wild_scene(pp_game *g,bool active) {
   pp_wild_state *w=&g->wild;w->dex=nmissing&&random_next(g)%2?missing[random_next(g)%nmissing]:candidates[random_next(g)%count];
   const pp_dex_entry *e=&pp_pokedex[w->dex];
   unsigned min=e->stage?pp_stage_level(e->species,e->stage):1;
+  unsigned cap=wild_level_ceiling(e);if(level>cap)level=cap;
   unsigned floor=level>3?level-3:1;if(floor<min)floor=min;
   w->level=floor+random_next(g)%(level-floor+1);w->scene=g->scene;
   w->phase=PP_WILD_PENDING;
@@ -1241,6 +1256,7 @@ pp_result pp_wild_start(pp_game *g,unsigned p) {
   if(!pp_wild_opened(g) || pp_is_legendary(pp_pokedex[g->wild.dex].national_id))return PP_NOT_READY;
   if(g->battling || g->drop_active)return PP_BUSY;
   if(!pp_wild_eligible(g,p))return PP_NOT_READY;
+  wild_cap_pending(g);
   g->gym.mode=0;g->wild.phase=PP_WILD_BATTLE;g->wild.escape_at=0;
   g->battling=1;g->battle_pet=p;g->battle_round=0;
   g->battle_hp=g->battle_max_hp=pp_gym_hp(g,p);
@@ -1418,11 +1434,19 @@ static void care_advance(pp_game *g,uint32_t dt,uint64_t end){
  for(unsigned i=0;i<g->count+pp_warehouse_count(g);i++){
   pp_stored_pet stored;pp_pet *p;pp_pet_balance *balance;
   if(i<g->count){p=&g->pets[i];balance=&g->pet_balance[i];}else{pp_warehouse_get(g,i-g->count,&stored);p=&stored.pet;balance=&stored.balance;}
-  if(i<g->count&&!pp_training_busy(g,i)){unsigned food_ticks=0,other_ticks=0;for(unsigned k=0;k<steps;k++){food_ticks+=((tick-k)%6==0);other_ticks+=((tick-k)%12==0);}
+  bool training=pp_training_busy(g,i<g->count?i:PP_PETS+i-g->count);
+  bool fighting=g->battling&&i<g->count&&g->battle_pet==i;
+  if(g->battling&&g->gym.mode&&i<g->count)for(unsigned member=0;member<PP_GYM_TEAM;member++)fighting|=g->gym.team[member]==i;
+  bool busy=training||(i<g->count&&(int)i==g->traveler)||fighting;
+  if(i<g->count&&!busy){
+   unsigned gain=steps*PP_SCENE_REST_GAIN;
+   p->food=add(p->food,gain);p->clean=add(p->clean,gain);p->health=add(p->health,gain);p->mood=add(p->mood,gain);
+  }else if(i<g->count&&!training){
+   /* Preserve existing activity decay; resting in the scene replaces it. */
+   unsigned food_ticks=0,other_ticks=0;for(unsigned k=0;k<steps;k++){food_ticks+=((tick-k)%6==0);other_ticks+=((tick-k)%12==0);}
    p->food=sub(p->food,food_ticks);p->clean=sub(p->clean,other_ticks);p->mood=sub(p->mood,other_ticks);
    if(dt>5){if(p->food<20&&p->food+food_ticks>=20)p->food=20;if(p->clean<20&&p->clean+other_ticks>=20)p->clean=20;if(p->mood<30&&p->mood+other_ticks>=30)p->mood=30;}
   }
-  bool busy=pp_training_busy(g,i<g->count?i:PP_PETS+i-g->count)||(i<g->count&&(int)i==g->traveler)||(g->battling&&i<g->count&&g->battle_pet==i);
   if(!busy)pp_energy_restore(&p->energy,&p->sleeping,&balance->energy_fraction,bounded,pp_tarot_active(g,2));
   if(i>=g->count)warehouse_set(g,i-g->count,&stored);
  }
@@ -1536,12 +1560,13 @@ void pp_tick(pp_game *g, uint32_t dt, uint32_t day) {
 }
 
 unsigned pp_care_hp(const pp_game *g,unsigned pet){unsigned hp=pp_individual_stat(g,pet,0),h=g->pets[pet].health;return hp*(h>=80?100:h>=60?90:80)/100;}
-unsigned pp_battle_xp(const pp_pet *p,unsigned level,unsigned enemy){unsigned effective=enemy<level+3?enemy:level+3;unsigned base=1+PP_BALANCE_XP_TENTHS*effective/10;unsigned gap=level>enemy+10?20:level>enemy+5?50:100;
+static unsigned battle_scaled_xp(const pp_pet *p,unsigned level,unsigned enemy,unsigned effective){unsigned base=1+PP_BALANCE_XP_TENTHS*effective/10;unsigned gap=level>enemy+10?20:level>enemy+5?50:100;
  unsigned food=p->food>=80?105:p->food<40?80:100,mood=p->mood>=80?105:p->mood<40?90:100,care=food*mood;if(care>11000)care=11000;return base*gap*care;}
-unsigned pp_award_battle_xp(pp_game *g,unsigned pet,unsigned level,unsigned enemy,unsigned defeated,unsigned count,bool win,unsigned multiplier){
+unsigned pp_battle_xp(const pp_pet *p,unsigned level,unsigned enemy){return battle_scaled_xp(p,level,enemy,enemy<level+3?enemy:level+3);}
+static unsigned award_battle_xp(pp_game *g,unsigned pet,unsigned level,unsigned enemy,unsigned defeated,unsigned count,bool win,unsigned multiplier,bool training){
  if(pet>=g->count||!count)return 0;
  unsigned before=10u*g->growth[pet].level*(g->growth[pet].level-1)+g->growth[pet].xp;
- uint64_t value=(uint64_t)pp_battle_xp(&g->pets[pet],level,enemy)*multiplier;
+ uint64_t value=(uint64_t)(training?battle_scaled_xp(&g->pets[pet],level,enemy,enemy):pp_battle_xp(&g->pets[pet],level,enemy))*multiplier;
  if(!win){value=value*defeated/(5*count);}
  value+=g->pet_balance[pet].xp_fraction;
  unsigned xp=value/1000000;g->pet_balance[pet].xp_fraction=value%1000000;
@@ -1549,6 +1574,10 @@ unsigned pp_award_battle_xp(pp_game *g,unsigned pet,unsigned level,unsigned enem
  g->revision++;
  return 10u*g->growth[pet].level*(g->growth[pet].level-1)+g->growth[pet].xp-before;
 }
+
+unsigned pp_award_battle_xp(pp_game *g,unsigned pet,unsigned level,unsigned enemy,unsigned defeated,unsigned count,bool win,unsigned multiplier){return award_battle_xp(g,pet,level,enemy,defeated,count,win,multiplier,false);}
+/* Training uses the actual opposing mean level, retaining overlevel penalties. */
+unsigned pp_award_training_xp(pp_game *g,unsigned pet,unsigned level,unsigned enemy,unsigned defeated,unsigned count,bool win){return award_battle_xp(g,pet,level,enemy,defeated,count,win,PP_TRAINING_XP_MULTIPLIER,true);}
 
 void pp_spend_energy(pp_game *g,unsigned pet,unsigned amount){if(pet>=g->count)return;unsigned cost=amount*100;if(pp_tarot_active(g,0))cost=cost*90/100;cost+=g->pet_balance[pet].energy_discount;g->pet_balance[pet].energy_discount=cost%100;g->pets[pet].energy=sub(g->pets[pet].energy,cost/100);if(g->pets[pet].energy<20)g->pets[pet].sleeping=1;g->revision++;}
 void pp_training_cost(pp_game *g,unsigned pet,bool fainted){if(pet>=g->count)return;pp_pet *p=&g->pets[pet];pp_spend_energy(g,pet,1);unsigned n=++g->pet_balance[pet].battles;if(n%10==0)p->food=sub(p->food,1);if(n==20){p->clean=sub(p->clean,1);g->pet_balance[pet].battles=0;}if(fainted)p->health=sub(p->health,1);}

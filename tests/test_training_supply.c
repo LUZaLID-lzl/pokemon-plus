@@ -48,18 +48,25 @@ int main(int argc,char **argv){
  init(&g,&t);g.coins=1000;g.inventory[0]=1;g.pets[0].food=g.pets[1].food=g.pets[2].food=19;
  pp_training_job_advance_auto(&t,&g,40,true);assert(g.training.status==2&&g.pets[0].food==59&&g.pets[1].food==19&&g.pets[2].food==19&&g.coins==1000&&!g.inventory[0]);
  pp_training_close(&t);pp_dispose(&g);
- // Whole-hour catch-up and foreground slices, with save/reload, consume identically.
+ // Whole-job catch-up and foreground slices, with save/reload, consume identically.
  pp_training_record expected={0};pp_pet pets[3];pp_growth growth[3];uint16_t inventory[PP_ITEMS];unsigned essence=0,coins=0;
  for(unsigned variant=0;variant<2;variant++){
   init(&g,&t);for(unsigned i=0;i<5;i++)g.inventory[i]=i==2?0:100;g.tree_essences=30;g.pets[0].food=39;
   unsigned spans[]={17,51,233,1000,59999},n=0;
-  while(g.training.status==1){pp_training_job_advance_auto(&t,&g,variant?spans[n++%5]:60000,true);if(variant&&n%101==0)reload(&g,&t);}
+  unsigned boundaries=0;assert(PP_TRAINING_DURATION_MS==10800000u);
+  while(g.training.status==1){
+   unsigned before=g.training.elapsed_ms;
+   pp_training_job_advance_auto(&t,&g,variant?spans[n++%5]:60000,true);
+   for(unsigned hour=1;hour<=2;hour++)if(before<hour*3600000u&&g.training.elapsed_ms>=hour*3600000u){assert(g.training.status==1&&pp_training_busy(&g,0));reload(&g,&t);assert(g.training.status==1);boundaries++;}
+   if(variant&&n%101==0)reload(&g,&t);
+  }
+  assert(boundaries==2&&g.training.status==2&&g.training.loot_checks==180);
   assert(g.training.elapsed_ms==PP_TRAINING_DURATION_MS&&g.inventory[0]<100&&g.tree_essences<30);
   if(!variant){expected=g.training;memcpy(pets,g.pets,sizeof(pets));memcpy(growth,g.growth,sizeof(growth));memcpy(inventory,g.inventory,sizeof(inventory));essence=g.tree_essences;coins=g.coins;}
   else{assert(!memcmp(&expected,&g.training,sizeof(expected)));assert(!memcmp(pets,g.pets,sizeof(pets)));assert(!memcmp(growth,g.growth,sizeof(growth)));assert(!memcmp(inventory,g.inventory,sizeof(inventory)));assert(essence==g.tree_essences&&coins==g.coins);}
-  checksum=pp_checksum(&g);pp_training_job_advance_auto(&t,&g,3600000,true);assert(pp_checksum(&g)==checksum);
+  checksum=pp_checksum(&g);pp_training_job_advance_auto(&t,&g,PP_TRAINING_DURATION_MS,true);assert(pp_checksum(&g)==checksum);
   pp_training_close(&t);pp_dispose(&g);
  }
- puts("PASS: supply thresholds, ordinary-before-essence, sleeping biscuits, shared stock, no purchases, idle isolation, disabled, one-hour slicing/reload and no duplicate use");
+ puts("PASS: supply thresholds, ordinary-before-essence, sleeping biscuits, shared stock, no purchases, idle isolation, disabled, three-hour slicing/reload and no duplicate use");
  return 0;
 }

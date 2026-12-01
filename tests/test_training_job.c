@@ -61,9 +61,10 @@ static void legacy_duration(void){
   assert(t.phase==phase);
   g.training.elapsed_ms=g.training.ambient_ms=5400000;g.training.loot_checks=90;g.training.pending_ms=17;
   unsigned coins=g.coins,xp=g.growth[0].xp,level=g.growth[0].level,rounds=g.training.rounds;
-  roundtrip(&t,&g);assert(g.training.status==2&&g.training.elapsed_ms==5400000&&!g.training.pending_ms);
-  assert(!pp_training_busy(&g,0)&&g.coins==coins&&g.growth[0].xp==xp&&g.growth[0].level==level&&g.training.rounds==rounds);
-  roundtrip(&t,&g);pp_training_job_advance(&t,&g,UINT32_MAX);assert(g.coins==coins&&g.training.rounds==rounds);
+  roundtrip(&t,&g);assert(g.training.status==1&&g.training.elapsed_ms==5400000&&g.training.pending_ms==17);
+  assert(pp_training_busy(&g,0)&&g.coins==coins&&g.growth[0].xp==xp&&g.growth[0].level==level&&g.training.rounds==rounds);
+  pp_training_job_advance(&t,&g,0);assert(g.training.status==1&&g.training.pending_ms==17);
+  pp_training_job_finish(&t,&g);roundtrip(&t,&g);pp_training_job_advance(&t,&g,UINT32_MAX);assert(g.coins==coins&&g.training.rounds==rounds);
   /* A historical completed three-hour receipt remains readable, including its loot. */
   g.training.elapsed_ms=g.training.ambient_ms=PP_TRAINING_LEGACY_DURATION_MS;g.training.loot_checks=180;
   g.training.items[0]=100;roundtrip(&t,&g);assert(g.training.status==2&&g.training.items[0]==100&&g.training.elapsed_ms==10800000);
@@ -120,6 +121,6 @@ int main(int argc,char **argv){
   }
   pp_training_close(&t);pp_dispose(&g);
  }
- if(argc==1)puts("PASS: 36 one-hour jobs, checkpoints in every phase/repeated reload, busy protection, finite expiry, loot and XP once, stable identities and completed receipt");
+ if(argc==1)puts("PASS: 36 three-hour-limit jobs, checkpoints in every phase/repeated reload, busy protection, finite expiry, loot and XP once, stable identities and completed receipt");
  return 0;
 }

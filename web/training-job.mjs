@@ -1,7 +1,7 @@
-import {balance} from './balance-config.mjs?v=autosupply1-trainingxp2-shoplottery1';
-import {createTraining} from './training.mjs?v=trainingxp2-immunity1-variety1';
+import {balance} from './balance-config.mjs?v=training3hours1-autosupply1-trainingxp2-shoplottery1';
+import {createTraining} from './training.mjs?v=trainingactuallevel1-trainingxp2-immunity1-variety1';
 import {trainingSupply} from './training-supply.mjs?v=autosupply1';
-export const trainingDurationMs=3600000;
+export const trainingDurationMs=balance.training.durationMs;
 const legacyTrainingDurationMs=10800000;
 export function validTrainingSave(s,roster,pets){
  const int=(v,max=0xffffffff)=>Number.isSafeInteger(v)&&v>=0&&v<=max;

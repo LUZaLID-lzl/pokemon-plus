@@ -1,7 +1,8 @@
+import {fishingReward} from './fishing-rewards.mjs?v=fishcoins3';
 import {shop,shopEnabled,shopPrize} from './shop.mjs?v=shoplottery1';
 import {advanceEnergy} from './pet-energy.mjs?v=variety1';
-import {balance} from './balance-config.mjs?v=autosupply1-shoplottery1';
-import {validTrainingSave} from './training-job.mjs?v=autosupply1-shoplottery1';
+import {balance} from './balance-config.mjs?v=scenerest1-training3hours1-fishcoins3-autosupply1-shoplottery1';
+import {validTrainingSave} from './training-job.mjs?v=trainingactuallevel1-training3hours1-autosupply1-shoplottery1';
 import {fishCatalog} from './fish-catalog.js?v=fishingdex1';
 // Browser demonstration state. Individual IDs remain stable across reloads.
 export function evolutionStep(chain,stage) {
@@ -97,15 +98,15 @@ export function createEvolutionDemo({storage,roster,chains,now=()=>Date.now()}) 
  function catchFish(id,reward,coins=state.coins){
   if(!fishCatalog[id]||!Number.isInteger(reward)||reward<0||!Number.isSafeInteger(coins)||coins<0||coins>0xffffffff)throw Error('钓鱼数据无效');
   const date=new Date(now()),today=date.getFullYear()*10000+(date.getMonth()+1)*100+date.getDate(),fresh=today>state.rewardDay,used=fresh?0:state.fishToday;
-  const amount=used>=15?Math.max(1,Math.floor(reward/5)):reward,granted=Math.min(0xffffffff-coins,amount),fishCaught=[...state.fishCaught];fishCaught[id]=Math.min(0xffffffff,fishCaught[id]+1);
+  const amount=fishingReward(reward,used),granted=Math.min(0xffffffff-coins,amount),fishCaught=[...state.fishCaught];fishCaught[id]=Math.min(0xffffffff,fishCaught[id]+1);
   commit({...state,fishCaught,coins:coins+granted,rewardDay:Math.max(today,state.rewardDay),fishToday:Math.min(65535,used+1)});return granted;
  }
- function advanceCare(){
+ function advanceCare({busyIds=[]}={}){
   const elapsed=Math.floor((now()-state.careWall)/1000);if(elapsed<=0)return;
   const dt=Math.min(28800,elapsed),start=state.careSeconds,end=start+dt;
-  const foodTicks=Math.floor(end/3600)-Math.floor(start/3600),otherTicks=Math.floor(end/7200)-Math.floor(start/7200);
-  const pets=state.pets.map(p=>{if(trainingBusy(p.id)||p.id===state.traveler)return p;const rest=advanceEnergy(p,dt),active=state.active.includes(p.id);
-   return {...p,energy:rest.energy,sleeping:rest.sleeping,energyFraction:rest.energyFraction,...(active?{food:Math.max(Math.min(20,p.food),p.food-foodTicks),clean:Math.max(Math.min(20,p.clean),p.clean-otherTicks),mood:Math.max(Math.min(30,p.mood),p.mood-otherTicks)}:{})};
+  const gain=(Math.floor(end/600)-Math.floor(start/600))*balance.sceneRest.gainPer10Minutes;
+  const pets=state.pets.map(p=>{if(trainingBusy(p.id)||p.id===state.traveler||busyIds.includes(p.id))return p;const rest=advanceEnergy(p,dt),active=state.active.includes(p.id);
+   return {...p,energy:rest.energy,sleeping:rest.sleeping,energyFraction:rest.energyFraction,...(active?{food:Math.min(100,p.food+gain),clean:Math.min(100,p.clean+gain),health:Math.min(100,p.health+gain),mood:Math.min(100,p.mood+gain)}:{})};
   });commit({...state,pets,careWall:state.careWall+elapsed*1000,careSeconds:end});
  }
  function hospitalTreat(id){const p=state.pets.find(p=>p.id===id);if(!p||!state.active.includes(id)||trainingBusy(id)||id===state.traveler)throw Error('伙伴忙碌中');if(p.health===100)throw Error('健康已满');if(state.coins<20)throw Error('金币不足');commit({...state,coins:state.coins-20,pets:state.pets.map(p=>p.id===id?{...p,health:100}:p)});}

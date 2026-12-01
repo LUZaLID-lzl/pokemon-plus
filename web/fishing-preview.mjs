@@ -1,3 +1,4 @@
+import {fishingReward,fishingBase} from './fishing-rewards.mjs?v=fishcoins3';
 import {fishCatalog} from './fish-catalog.js?v=fishingdex1';
 export const fishWeight=(id,quality)=>fishCatalog[id].weight*[[100,100,100,100],[100,120,150,175],[100,150,250,400]][Math.min(2,quality)][fishCatalog[id].rarity];
 export const fishWeightTotal=q=>fishCatalog.reduce((s,_,i)=>s+fishWeight(i,q),0);
@@ -18,9 +19,9 @@ export function createFishing(seed=42,{onCatch=()=>undefined}={}){
    const d=Math.abs(needle-target);if(d>18){phase=3;caught=false;return 0}
    const savedRng=rng,q=d<=4?2:d<=10?1:0,total=fishWeightTotal(q),limit=0xffffffff-0xffffffff%total;let roll;
    do{roll=random()}while(roll>=limit);
-   const id=pickFish(roll,q),amount=Math.max(2,Math.floor(fishCatalog[id].coins/6))+q;let granted;
+   const id=pickFish(roll,q),amount=fishingBase(fishCatalog[id])+q;let granted;
    try{granted=onCatch(id,amount)}catch(e){rng=savedRng;throw e}
-   fish=id;quality=q;reward=granted??amount;caught=true;phase=3;return reward;
+   fish=id;quality=q;reward=granted??fishingReward(amount);caught=true;phase=3;return reward;
   },screen(on,time){if(!on&&pausedAt===null)pausedAt=time>>>0;else if(on&&pausedAt!==null){started=(started+((time>>>0)-pausedAt))>>>0;pausedAt=null}}
  };
 }

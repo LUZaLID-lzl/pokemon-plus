@@ -1,5 +1,6 @@
 #pragma once
 #include "game.h"
+#include "balance_config.h"
 #include <limits.h>
 #include <string.h>
 
@@ -11,6 +12,13 @@ typedef struct {
   bool caught;
 } pp_fishing;
 #define PP_FISH_REEL_MS 6000u
+/* Preserve the previous daily reduction and rounding before tripling. */
+static inline unsigned pp_fishing_reward(unsigned id,unsigned quality,unsigned today){
+  unsigned base=pp_fish_catalog[id].coins/6;if(base<2)base=2;
+  unsigned award=base+quality;
+  if(today>=15){award/=5;if(!award)award=1;}
+  return award*PP_FISHING_COIN_MULTIPLIER;
+}
 static inline unsigned pp_fishing_weight(unsigned id,unsigned quality){
   static const unsigned bonus[3][4]={{100,100,100,100},{100,120,150,175},{100,150,250,400}};
   return id<PP_FISH_COUNT?pp_fish_catalog[id].weight*bonus[quality>2?2:quality][pp_fish_catalog[id].rarity]:0;
@@ -45,7 +53,7 @@ static inline void pp_fishing_press(pp_fishing *f,pp_game *g,uint32_t now){
   uint32_t limit=UINT32_MAX-UINT32_MAX%total;
   do{roll=pp_fishing_random(f);}while(roll>=limit);
   f->fish=pp_fishing_pick(roll,f->quality);
-  unsigned base=pp_fish_catalog[f->fish].coins/6;if(base<2)base=2;unsigned award=base+f->quality;if(g->fish_today>=15){award/=5;if(!award)award=1;}if(g->fish_today<UINT16_MAX)g->fish_today++;
+  unsigned award=pp_fishing_reward(f->fish,f->quality,g->fish_today);if(g->fish_today<UINT16_MAX)g->fish_today++;
   f->reward=UINT32_MAX-g->coins<award?UINT32_MAX-g->coins:award;
   g->coins+=f->reward;if(g->fish_caught[f->fish]<UINT32_MAX)g->fish_caught[f->fish]++;
   g->revision++;

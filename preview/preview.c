@@ -522,9 +522,11 @@ static void wild_fixture(const char *phase) {
   if(!strcmp(phase,"caught-ball"))game.balls=1;
   assert(pp_valid(&game));
 }
+#include "showcase_film.h"
 #include "pagination_smoke.h"
 #include "transition_smoke.h"
 int main(int argc, char **argv) {
+  const char *showcase_film=NULL;
   bool conflict_smoke=false,conflict_preview=false;
   bool achievements_smoke=false, pat_smoke=false, interaction_smoke=false;
   unsigned interaction_kind=0;
@@ -584,6 +586,7 @@ int main(int argc, char **argv) {
     else if(!strcmp(argv[i],"--scene-profile") && i+1<argc){scene_profile_path=argv[++i];reproducible=true;}
     else if(!strcmp(argv[i],"--scene-damage-smoke"))scene_damage=true;
     else if(!strcmp(argv[i],"--warehouse-smoke"))warehouse_smoke=true;
+    else if(!strcmp(argv[i],"--showcase-film") && i+1<argc)showcase_film=argv[++i];
     else if(!strcmp(argv[i],"--warehouse-film"))warehouse_film=true;
     else if (!strcmp(argv[i], "--assets") && i + 1 < argc)
       root = argv[++i];
@@ -1021,6 +1024,7 @@ int main(int argc, char **argv) {
   pp_ui_onboarding(battle_types_smoke || immunity_smoke || training_growth_smoke || interaction_smoke || interaction_kind || pat_smoke || achievements_smoke || shell_smoke || warehouse_smoke || settings_smoke || menu_smoke || menu_state || gift_preview || legend_phase || wild_smoke || wild_phase || gym_smoke || intro_seen || smoke || touch_smoke);
   pp_ui_display_load(display_flags);
   pp_ui_battery((pp_battery_reading){.valid=battery_percent>=0&&battery_percent<=100,.percent=battery_percent,.charging=battery_charging});
+  if(showcase_film)showcase_setup(showcase_film,&page);
   pp_ui_create(&game);
   if(long_home_smoke){
     lv_indev_t *in=lv_indev_create();lv_indev_set_type(in,LV_INDEV_TYPE_POINTER);lv_indev_set_read_cb(in,pointer);pp_ui_bind_input(in);
@@ -1890,8 +1894,26 @@ int main(int argc, char **argv) {
       tap(in,250,125,80);pump(80);assert(pp_ui_auto_supply()&&game.pets[pick].food==59&&!game.inventory[0]);
       pp_ui_open(33);tap(in,230,310,80);assert(game.training.status==2);pp_ui_auto_supply_load(0);
       puts("PASS: actual settings switch controls live/background/screen-off supply, two-biscuit waking, session restore, toggle off/on, once-only stock and exit");
+      /* The actual background worker must cross both former hour boundaries. */
+      game.training.growth_seen=game.training.evolution_seen=7;
+      for(unsigned i=0;i<game.count;i++){game.pets[i].energy=100;game.pets[i].food=90;game.pets[i].health=100;game.pets[i].clean=90;game.pets[i].mood=90;game.pets[i].sleeping=0;}
+      for(unsigned i=0;i<PP_ITEMS;i++)game.inventory[i]=pp_item_enabled(i)?100:0;
+      game.tree_essences=100;pp_ui_auto_supply_load(1);
+      pp_ui_open(0);pp_ui_open(33);tap(in,180,276,80);tap(in,180,276,80);tap(in,104,110,80);tap(in,180,276,80);
+      assert(game.training.status==1);screenshot("build/training-three-hours-start.ppm");
+      pp_ui_open(0);pp_ui_screen(false);
+      for(unsigned hour=1;hour<=3;hour++){
+        game.seconds+=3600;
+        for(unsigned i=0;i<70&&game.training.elapsed_ms<hour*3600000u&&game.training.status==1;i++)pump(33);
+        if(hour<3){assert(game.training.status==1&&game.training.elapsed_ms>=hour*3600000u);pp_training_view_bind(&game);pump(33);assert(game.training.status==1);}
+      }
+      assert(game.training.status==2&&game.training.elapsed_ms==10800000u&&game.training.loot_checks==180);
+      pp_ui_screen(true);game.training.growth_seen=game.training.evolution_seen=7;pp_ui_open(33);pump(33);assert(pp_training_view_mode()==4);
+      char duration_label[96];snprintf(duration_label,sizeof(duration_label),"%s · 3小时",pp_training_scenes[game.training.scene].name);assert(visible_labels(lv_screen_active(),duration_label)==1);
+      screenshot("build/training-three-hours-complete.ppm");unsigned coins_after=game.coins,rounds_after=game.training.rounds;pump(5000);assert(game.coins==coins_after&&game.training.rounds==rounds_after);pp_ui_auto_supply_load(0);
+      puts("PASS: real worker crosses1h/2h screen-off and rebind, exactly3h/180 minute checks,3-hour result and once-only completion");
     }
-    printf("PASS: training job scene %u party %u: background/back/resume, hidden courtyard pet, screen-off progression, faster first round, exact partial redraw, no frame reads, loot, 1-hour expiry and return\n",training_scene,training_party);
+    printf("PASS: training job scene %u party %u: background/back/resume, hidden courtyard pet, screen-off progression, faster first round, exact partial redraw, no frame reads, loot, configured expiry and return\n",training_scene,training_party);
     lv_indev_delete(in);return 0;
   }
   if(training_smoke || training_phase){
@@ -2188,19 +2210,21 @@ int main(int argc, char **argv) {
   }
   if(wild_smoke) {
     wild_fixture("alert");pp_ui_open(0);pump(100);
-    pp_tick(&game,59,0);pp_ui_refresh();pump(100);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
-    pp_tick(&game,1,0);pp_ui_refresh();pump(100);assert(!game.wild.phase && !pp_ui_wild_alert() && !pp_ui_wild_pending());
+    for(unsigned n=0;n<PP_WILD_NOTICE_SECONDS-1;n++){pp_tick(&game,1,0);pp_wild_scene(&game,true);}
+    pp_ui_refresh();pump(100);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
+    pp_tick(&game,1,0);pp_wild_scene(&game,true);pp_ui_refresh();pump(100);assert(!game.wild.phase && !pp_ui_wild_alert() && !pp_ui_wild_pending());
     wild_fixture("alert");pp_ui_open(0);pump(100);
     unsigned alert_reads=pp_image_probe().file_reads;
     assert(pp_ui_wild_alert() && !pp_ui_wild_pending() && !pp_wild_opened(&game));
     uint32_t before_alert=pp_checksum(&game);assert(pp_wild_start(&game,0)==PP_NOT_READY && pp_checksum(&game)==before_alert);
-    pp_tick(&game,2,0);pump(2000);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
+    pp_tick(&game,2,0);pp_wild_scene(&game,true);pump(2000);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
     pp_ui_open(1);pump(100);assert(!pp_ui_wild_alert() && !pp_ui_wild_pending());
-    pp_ui_open(0);pump(100);assert(pp_ui_wild_alert() && pp_wild_alert_remaining(&game)==58);
-    pp_tick(&game,1,0);pump(1000);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
+    pp_ui_open(0);pump(100);assert(pp_ui_wild_alert() && pp_wild_alert_remaining(&game)==PP_WILD_NOTICE_SECONDS-2);
+    pp_tick(&game,1,0);pp_wild_scene(&game,true);pump(1000);assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
     lv_indev_t *held=lv_indev_create();lv_indev_set_type(held,LV_INDEV_TYPE_POINTER);lv_indev_set_read_cb(held,pointer);
     point=(lv_point_t){226,257};pressed=true;lv_indev_read(held);pump(100);
-    pp_tick(&game,56,0);pp_ui_refresh();pump(100);
+    for(unsigned n=0;n<PP_WILD_NOTICE_SECONDS-4;n++){pp_tick(&game,1,0);pp_wild_scene(&game,true);}
+    pp_ui_refresh();pump(100);
     pressed=false;lv_indev_read(held);pump(100);
     assert(pp_ui_wild_alert() && !pp_ui_wild_pending());
     /* The spawn uses the emptiest of three fixed spots. Tap its top marker. */
@@ -2244,7 +2268,7 @@ int main(int argc, char **argv) {
     pp_ui_open(0);pp_ui_open(23);pump(100);assert(!pp_ui_wild_capturing() && pp_checksum(&game)==captured);
     check_safe_buttons(lv_screen_active());
     uint32_t coins=game.coins;tap(in,180,312,80);assert(pp_ui_page()==0 && !game.wild.phase && game.coins==coins);pp_tick(&game,30,0);pump(100);assert(game.coins==coins);
-    wild_fixture("duplicate");pp_ui_open(23);pump(100);assert(game.wild.outcome==PP_WILD_CAPTURE_READY && game.wild.reward_coins==25 && game.wild.reward_xp==PP_WILD_BASE_XP+8u*(game.wild.level-1));check_safe_buttons(lv_screen_active());
+    wild_fixture("duplicate");pp_ui_open(23);pump(100);assert(game.wild.outcome==PP_WILD_CAPTURE_READY && game.wild.reward_coins==PP_WILD_BASE_COINS && game.wild.reward_xp==1);check_safe_buttons(lv_screen_active());
     tap(in,126,302,80);assert(!game.wild.phase && pp_ui_page()==0 && pp_valid(&game));
     lv_indev_delete(in);puts("PASS: wild real pointer modal blocking, untimed opened dialog, flee/confirm within ball, highest-level eligible fighter with no switch arrows, ball release/pause/reveal, battle return/resume, final-impact settlement, capture/family duplicate, once-only rewards, round safe buttons and no extra image reads");return 0;
   }
@@ -3424,8 +3448,8 @@ int main(int argc, char **argv) {
       /* Preview-only continuous recording: exercise real pointer input without
        * skipping simulation time or changing firmware UI behavior. */
       lv_indev_t *film_input=NULL;
-      if(warehouse_film){
-        assert(activity && !strcmp(activity,"warehouse") && pp_ui_page()==16);
+      if(warehouse_film || showcase_film){
+        assert(!warehouse_film || (activity && !strcmp(activity,"warehouse") && pp_ui_page()==16));
         film_input=lv_indev_create();
         lv_indev_set_type(film_input,LV_INDEV_TYPE_POINTER);
         lv_indev_set_read_cb(film_input,pointer);
@@ -3433,7 +3457,8 @@ int main(int argc, char **argv) {
       if (activity && (!strcmp(activity,"evolution") || !strcmp(activity,"evolution-stone")))
         assert(pp_ui_evolving()); /* Never export home motion as an evolution GIF. */
       for (unsigned i = 0; i < frame_count; i++) {
-        if(film_input){
+        if(showcase_film)showcase_step(showcase_film,i,film_input);
+        if(warehouse_film){
           if(i==30 || i==60 || i==94){
             point=(lv_point_t){i==30?320:180,i==30?180:i==60?117:312};
             pressed=true;lv_indev_read(film_input);

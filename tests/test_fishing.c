@@ -25,12 +25,36 @@ int main(void){
   pp_fishing_press(&f,&g,bite+(f.target+offset)*10);
   assert(f.phase==PP_FISH_RESULT&&f.caught==(offset<=18));
   unsigned base=pp_fish_catalog[f.fish].coins/6;if(base<2)base=2;unsigned expected=f.caught?base+f.quality:0;if(f.caught&&used>=15){expected/=5;if(!expected)expected=1;}
+  expected*=3;
   assert(f.reward==expected&&g.coins==before+expected&&g.revision==revision+!!f.caught&&pp_valid(&g));
   if(f.caught)assert(g.fish_caught[f.fish]);
   pp_fishing_tick(&f,bite+60000);assert(g.coins==before+expected);
   pp_fishing_press(&f,&g,bite+60001);assert(f.phase==PP_FISH_WAIT&&!f.caught&&g.coins==before+expected);
   pp_fishing_tick(&f,f.started+f.wait_ms+PP_FISH_REEL_MS);assert(f.phase==PP_FISH_RESULT&&!f.caught&&!f.reward);
  }
+ /* Exercise the actual catch path for every fish/quality/daily boundary. */
+ static const unsigned old_base[27]={2,3,5,2,2,3,6,9,10,14,18,26,2,2,2,4,4,5,6,10,11,13,15,20,24,30,36};
+ static const unsigned daily[]={14,15,65535};
+ for(unsigned q=0;q<3;q++){
+  bool seen[27]={0};unsigned remaining=27;
+  for(unsigned seed=1;remaining&&seed<100000;seed++){
+   pp_fishing probe;pp_fishing_init(&probe,seed);pp_fishing_press(&probe,&g,0);
+   uint32_t t=probe.wait_ms+(probe.target+(q==2?0:q==1?7:14))*10;
+   pp_fishing initial=probe;g.coins=100;g.fish_today=14;pp_fishing_press(&probe,&g,t);
+   assert(probe.caught&&probe.quality==q);unsigned id=probe.fish;if(seen[id])continue;
+   seen[id]=true;remaining--;
+   for(unsigned n=0;n<3;n++){
+    pp_fishing trial=initial;g.coins=100;g.fish_today=daily[n];uint32_t count=g.fish_caught[id];
+    unsigned old=old_base[id]+q;if(n){old/=5;if(!old)old=1;}
+    pp_fishing_press(&trial,&g,t);
+    assert(trial.fish==id&&trial.reward==old*3&&g.coins==100+old*3);
+    assert(g.fish_caught[id]==count+1&&g.fish_today==(daily[n]==65535?65535:daily[n]+1));
+   }
+  }
+  assert(!remaining);
+ }
+ g.coins=UINT32_MAX-2;g.fish_today=0;
+ pp_fishing near;pp_fishing_init(&near,42);pp_fishing_press(&near,&g,0);pp_fishing_press(&near,&g,near.wait_ms+near.target*10);assert(near.reward==2&&g.coins==UINT32_MAX);
  pp_fishing f;pp_fishing_init(&f,42);pp_fishing_press(&f,&g,0);g.coins=UINT32_MAX;uint32_t rev=g.revision;
  pp_fishing_press(&f,&g,f.wait_ms+f.target*10);assert(f.caught&&!f.reward&&g.fish_caught[f.fish]&&g.revision==rev+1);
  g.fish_caught[f.fish]=UINT32_MAX;pp_fishing_init(&f,42);pp_fishing_press(&f,&g,0);pp_fishing_press(&f,&g,f.wait_ms+f.target*10);assert(g.fish_caught[f.fish]==UINT32_MAX);

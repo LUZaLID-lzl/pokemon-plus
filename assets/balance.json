@@ -93,7 +93,8 @@
       30,
       40,
       20
-    ]
+    ],
+    "durationMs": 10800000
   },
   "wild": {
     "minSteps": 400,
@@ -163,5 +164,11 @@
     "slowStepMs": 20,
     "blinkMs": 180,
     "blinkCount": 3
+  },
+  "fishing": {
+    "coinMultiplier": 3
+  },
+  "sceneRest": {
+    "gainPer10Minutes": 1
   }
 }

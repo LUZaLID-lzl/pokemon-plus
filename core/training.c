@@ -78,7 +78,7 @@ pp_result pp_training_claim(pp_training *t,pp_game *g){
  unsigned enemy=0,defeated=0;for(unsigned i=0;i<t->count;i++){enemy+=t->foes[i].level;if(!t->battle.gym.enemy_hp[i])defeated++;}enemy/=t->count;
  t->last_xp=0;for(unsigned i=0;i<t->count;i++){
   unsigned pick=t->picks[i];if(pick>=g->count)return PP_INVALID;
-  t->last_xp+=pp_award_battle_xp(g,pick,t->battle.growth[i].level,enemy,defeated,t->count,t->battle.gym.result==1,PP_TRAINING_XP_MULTIPLIER);
+  t->last_xp+=pp_award_training_xp(g,pick,t->battle.growth[i].level,enemy,defeated,t->count,t->battle.gym.result==1);
   pp_training_cost(g,pick,t->battle.gym.hp[i]==0);
  }
  t->battle.gym.reward_xp=t->last_xp;
