@@ -1,0 +1,46 @@
+name: Publish verified v0.34.24 firmware
+on:
+  push:
+    branches: ['release-assets/v0.34.24']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original firmware files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd firmware
+          unzip -p pokemon-plus-all-in-one.zip pokemon-plus-all-in-one.bin > pokemon-plus-all-in-one.bin
+          sha256sum --check SHA256SUMS.txt
+          python3 - <<'PY'
+          import zipfile, json, hashlib
+          from pathlib import Path
+          receipt = json.loads(Path('../release.json').read_text())
+          assert receipt['version'] == '0.34.24'
+          assert hashlib.sha256(Path('pokemon-plus-all-in-one.zip').read_bytes()).hexdigest() == receipt['zip']['sha256']
+          with zipfile.ZipFile('pokemon-plus-all-in-one.zip') as z:
+              assert z.testzip() is None
+              manifest = json.loads(z.read('manifest.json'))
+              assert manifest == receipt['firmware']
+              for item in manifest['flash_files']:
+                  data = z.read(item['path'])
+                  assert len(data) == item['bytes']
+                  assert hashlib.sha256(data).hexdigest() == item['sha256']
+          print('PASS: original v0.34.24 release files and every firmware image verified')
+          PY
+      - name: Publish release with matching source tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.34.24 \
+            firmware/pokemon-plus-all-in-one.zip \
+            firmware/pokemon-plus-all-in-one.bin \
+            firmware/SHA256SUMS.txt \
+            --verify-tag --latest \
+            --title 'Pokémon Plus v0.34.24 · 圆屏电子宠物' \
+            --notes-file RELEASE.md
